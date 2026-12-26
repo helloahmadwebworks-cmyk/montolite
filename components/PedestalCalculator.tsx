@@ -169,7 +169,7 @@ export function PedestalCalculator() {
         {/* 2-Column Tactile Instrument Panel */}
         <div className="mx-auto grid max-w-[1280px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-14">
           {/* Left Controls (7 cols) */}
-          <div className="space-y-8 rounded-[10px] border border-[#262629] bg-[#141416] p-6 sm:p-8 lg:col-span-7">
+          <div className="space-y-8 rounded-[10px] border border-[#262629] bg-[#141416] p-4 sm:p-8 lg:col-span-7">
             {/* Control 01: Area Input */}
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-4">
@@ -184,6 +184,7 @@ export function PedestalCalculator() {
                   <input
                     id="calc-area-input"
                     type="number"
+                    inputMode="numeric"
                     min={1}
                     max={50000}
                     value={areaSqm}
@@ -313,7 +314,7 @@ export function PedestalCalculator() {
           </div>
 
           {/* Right Live Output Readout (5 cols) */}
-          <div className="flex flex-col justify-between rounded-[10px] border border-[#262629] bg-[#141416] p-6 sm:p-8 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-[10px] border border-[#262629] bg-[#141416] p-4 sm:p-8 lg:col-span-5">
             <div>
               <div className="flex items-center justify-between border-b border-[#262629] pb-4 font-mono text-xs">
                 <span className="font-medium uppercase tracking-[0.04em] text-white">
@@ -323,38 +324,38 @@ export function PedestalCalculator() {
               </div>
 
               <dl className="divide-y divide-[#262629]">
-                <div className="flex items-baseline justify-between py-4">
+                <div className="flex items-baseline justify-between gap-3 py-4">
                   <dt className="text-xs text-[#A1A1A6]">
                     Approximate Pedestals Required
                   </dt>
-                  <dd className="font-mono text-lg font-medium text-white tabular-nums">
+                  <dd className="shrink-0 font-mono text-base font-medium text-white tabular-nums sm:text-lg">
                     <AnimatedNumber value={calculation.approximateUnits} /> units
                   </dd>
                 </div>
 
-                <div className="flex items-baseline justify-between py-4">
+                <div className="flex items-baseline justify-between gap-3 py-4">
                   <dt className="text-xs text-[#A1A1A6]">
                     Recommended Perimeter Buffer (+5%)
                   </dt>
-                  <dd className="font-mono text-lg font-medium text-white tabular-nums">
+                  <dd className="shrink-0 font-mono text-base font-medium text-white tabular-nums sm:text-lg">
                     + <AnimatedNumber value={calculation.wasteBufferUnits} /> units
                   </dd>
                 </div>
 
-                <div className="flex items-baseline justify-between py-4">
+                <div className="flex items-baseline justify-between gap-3 py-4">
                   <dt className="text-xs text-[#A1A1A6]">
                     Static Load Rating / Unit
                   </dt>
-                  <dd className="font-mono text-sm font-medium text-white tabular-nums">
+                  <dd className="shrink-0 font-mono text-sm font-medium text-white tabular-nums">
                     {system.loadCapacity}
                   </dd>
                 </div>
 
-                <div className="my-4 rounded-[10px] border border-[#F28C28]/35 bg-[#0C0C0D] p-6">
+                <div className="my-4 rounded-[10px] border border-[#F28C28]/35 bg-[#0C0C0D] p-4 sm:p-6">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#A1A1A6]">
                     TOTAL RECOMMENDED UNITS
                   </dt>
-                  <dd className="mt-2.5 flex items-baseline gap-3 font-mono text-5xl font-medium leading-none text-[#F28C28] tabular-nums sm:text-6xl">
+                  <dd className="mt-2.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-4xl font-medium leading-none text-[#F28C28] tabular-nums sm:text-5xl lg:text-6xl">
                     <span>
                       <AnimatedNumber value={calculation.totalRecommended} />
                     </span>

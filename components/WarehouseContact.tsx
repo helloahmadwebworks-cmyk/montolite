@@ -93,7 +93,7 @@ export function WarehouseContact() {
           {/* Right Framed Schematic Map Card (7 cols) */}
           <div className="lg:col-span-7">
             <div className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white">
-              <div className="flex items-center justify-between border-b border-[#262629] bg-[#0C0C0D] px-6 py-4 text-white">
+              <div className="flex items-center justify-between border-b border-[#262629] bg-[#0C0C0D] px-4 py-3.5 text-white sm:px-6 sm:py-4">
                 <div>
                   <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#F28C28]">
                     LOCATION SCHEMATIC · DUBAI
@@ -107,10 +107,10 @@ export function WarehouseContact() {
                 </span>
               </div>
 
-              <div className="relative flex-1 min-h-[320px] bg-[#F7F7F5] p-5">
+              <div className="relative flex-1 bg-[#F7F7F5] p-3 sm:p-5">
                 <svg
                   viewBox="0 0 640 380"
-                  className="h-full w-full rounded-[6px] border border-[#E3E1DC] bg-white"
+                  className="aspect-[16/10] w-full rounded-[6px] border border-[#E3E1DC] bg-white"
                   role="img"
                   aria-label="Schematic map of Al Quoz Industrial Area 4 showing WH-4 on 26th Street between Sheikh Zayed Road E11 and Al Khail Road E44"
                 >
@@ -164,16 +164,16 @@ export function WarehouseContact() {
                 </svg>
               </div>
 
-              <div className="flex flex-col justify-between gap-4 border-t border-[#E3E1DC] bg-white px-6 py-4 sm:flex-row sm:items-center">
+              <div className="flex flex-col justify-between gap-4 border-t border-[#E3E1DC] bg-white px-4 py-4 sm:flex-row sm:items-center sm:px-6">
                 <p className="font-mono text-xs text-[#5C5C60]">
                   Forklift loading · Bulk pallet dispatch ready
                 </p>
-                <div className="flex shrink-0 flex-wrap gap-2.5">
+                <div className="grid shrink-0 grid-cols-1 gap-2.5 sm:flex sm:flex-wrap">
                   <a
                     href={COMPANY_INFO.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-[6px] bg-[#F28C28] px-5 py-2.5 text-xs font-semibold text-[#0C0C0D] transition-colors hover:bg-[#D97716] active:scale-[0.98]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#F28C28] px-5 py-2.5 text-xs font-semibold text-[#0C0C0D] transition-colors hover:bg-[#D97716] active:scale-[0.98] sm:w-auto"
                   >
                     <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Get Directions</span>
@@ -181,7 +181,7 @@ export function WarehouseContact() {
                   </a>
                   <a
                     href={COMPANY_INFO.phoneHref}
-                    className="inline-flex items-center gap-2 rounded-[6px] border border-[#E3E1DC] bg-white px-5 py-2.5 text-xs font-semibold text-[#0C0C0D] transition-colors hover:border-[#0C0C0D] hover:bg-[#0C0C0D] hover:text-white active:scale-[0.98]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[6px] border border-[#E3E1DC] bg-white px-5 py-2.5 text-xs font-semibold text-[#0C0C0D] transition-colors hover:border-[#0C0C0D] hover:bg-[#0C0C0D] hover:text-white active:scale-[0.98] sm:w-auto"
                   >
                     <Phone className="h-3.5 w-3.5 text-[#F28C28]" aria-hidden="true" />
                     <span>Call Sales Desk</span>

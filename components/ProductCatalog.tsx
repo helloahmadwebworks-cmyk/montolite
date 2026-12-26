@@ -165,10 +165,13 @@ export function ProductCatalog({
                 type="search"
                 spellCheck={false}
                 autoComplete="off"
+                autoCapitalize="none"
+                autoCorrect="off"
+                enterKeyHint="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search model code, brand, or rating…"
-                className="w-full bg-transparent py-3 pr-16 pl-3 font-mono text-xs text-[#0C0C0D] placeholder:text-[#5C5C60]/70 focus:outline-none"
+                className="w-full bg-transparent py-3 pr-16 pl-3 font-mono text-base text-[#0C0C0D] placeholder:text-[#5C5C60]/70 focus:outline-none sm:text-xs"
               />
               {searchQuery ? (
                 <button
@@ -192,9 +195,9 @@ export function ProductCatalog({
 
       {/* Underlined Category Filter Rail */}
       <div className="border-b border-[#E3E1DC] bg-white">
-        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-3 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-0 px-4 sm:px-6 lg:flex-row lg:items-center lg:gap-3 lg:px-8">
           <div
-            className="flex flex-wrap items-center gap-x-6 gap-y-1 overflow-x-auto"
+            className="no-scrollbar -mx-4 flex flex-nowrap items-center gap-x-5 overflow-x-auto px-4 sm:-mx-6 sm:gap-x-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
             role="tablist"
             aria-label="Filter catalog by product category"
           >
@@ -207,7 +210,7 @@ export function ProductCatalog({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onSelectCategory(category)}
-                  className={`relative whitespace-nowrap py-4 text-xs font-semibold transition-colors cursor-pointer sm:text-[13px] ${
+                  className={`relative shrink-0 whitespace-nowrap py-3.5 text-xs font-semibold transition-colors cursor-pointer sm:py-4 sm:text-[13px] ${
                     active
                       ? "text-[#0C0C0D]"
                       : "text-[#5C5C60] hover:text-[#0C0C0D]"
@@ -271,7 +274,7 @@ export function ProductCatalog({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {filteredProducts.map((product, idx) => {
                 const selectedCode =
                   cardVariantSelection[product.id] ??
@@ -315,7 +318,7 @@ export function ProductCatalog({
                     </button>
 
                     {/* Clean Specification Body & Tactile Actions */}
-                    <div className="flex flex-1 flex-col justify-between p-6">
+                    <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
                       <div>
                         <div className="flex items-baseline justify-between gap-3">
                           <span
@@ -362,7 +365,7 @@ export function ProductCatalog({
                                   [product.id]: e.target.value,
                                 }))
                               }
-                              className="w-full rounded-[6px] border border-[#E3E1DC] bg-[#F7F7F5] px-3 py-2 font-mono text-[11px] font-medium text-[#0C0C0D] focus:border-[#0C0C0D] focus:outline-none cursor-pointer"
+                              className="w-full rounded-[6px] border border-[#E3E1DC] bg-[#F7F7F5] px-3 py-2 font-mono text-base font-medium text-[#0C0C0D] focus:border-[#0C0C0D] focus:outline-none cursor-pointer sm:text-[11px]"
                             >
                               {product.variants.map((v) => (
                                 <option key={v.code} value={v.code}>

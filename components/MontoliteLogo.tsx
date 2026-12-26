@@ -21,7 +21,7 @@ export function MontoliteLogo({
       : "text-[#5C5C60]";
 
   return (
-    <div className="inline-flex items-center gap-3 select-none" translate="no">
+    <div className="inline-flex items-center gap-2 select-none sm:gap-3" translate="no">
       {/* Official ML MONTOLITE Circular Emblem */}
       <svg
         width="40"
@@ -29,7 +29,7 @@ export function MontoliteLogo({
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
+        className="h-8 w-8 shrink-0 sm:h-10 sm:w-10"
         aria-hidden="true"
       >
         <path
@@ -87,14 +87,14 @@ export function MontoliteLogo({
       </svg>
 
       {!compact && (
-        <div className="flex flex-col leading-none">
-          <div className={`text-[16px] font-bold tracking-[0.06em] ${textMain}`}>
+        <div className="flex min-w-0 flex-col leading-none">
+          <div className={`text-[14px] font-bold tracking-[0.06em] sm:text-[16px] ${textMain}`}>
             <span style={{ color: accentColor }}>M</span>
             <span>ONTOLIT</span>
             <span style={{ color: accentColor }}>E</span>
           </div>
           <span
-            className={`mt-1 text-[10.5px] font-medium tracking-[0.01em] ${subText}`}
+            className={`mt-0.5 truncate text-[9.5px] font-medium tracking-[0.01em] sm:mt-1 sm:text-[10.5px] ${subText}`}
           >
             Building Material Trading LLC
           </span>

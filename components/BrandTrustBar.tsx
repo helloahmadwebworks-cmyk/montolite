@@ -60,7 +60,7 @@ export function BrandTrustBar({
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-6">
           {PARTNER_BRANDS.map((brand, idx) => {
             const isActive = selectedBrand === brand.id;
             return (
@@ -77,13 +77,13 @@ export function BrandTrustBar({
                 }}
                 onClick={() => handleBrandClick(brand.id)}
                 aria-pressed={isActive}
-                className={`group relative flex flex-col justify-between rounded-[10px] border p-3.5 text-left transition-[box-shadow,border-color,background-color] duration-300 cursor-pointer ${
+                className={`group relative flex flex-col justify-between rounded-[10px] border p-3 text-left transition-[box-shadow,border-color,background-color] duration-300 active:scale-[0.98] cursor-pointer sm:p-3.5 ${
                   isActive
                     ? "border-[#0C0C0D] bg-[#F7F7F5] shadow-[0_12px_32px_rgba(12,12,13,0.06)]"
                     : "border-[#E3E1DC] bg-white hover:border-[#0C0C0D]/25 hover:shadow-[0_12px_32px_rgba(12,12,13,0.06)]"
                 }`}
               >
-                <div className="relative flex h-14 w-full items-center justify-center overflow-hidden rounded-[6px] border border-[#E3E1DC]/70 bg-white px-2">
+                <div className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-[6px] border border-[#E3E1DC]/70 bg-white px-2 sm:h-14">
                   {brand.logoImage ? (
                     <Image
                       src={brand.logoImage}
@@ -97,7 +97,7 @@ export function BrandTrustBar({
                   )}
                 </div>
 
-                <div className="mt-3.5 flex items-baseline justify-between gap-2 border-t border-[#E3E1DC] pt-3">
+                <div className="mt-3 flex flex-col gap-0.5 border-t border-[#E3E1DC] pt-2.5 sm:mt-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2 sm:pt-3">
                   <span className="truncate text-xs font-semibold text-[#0C0C0D]">
                     {brand.name}
                   </span>

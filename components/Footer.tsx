@@ -121,7 +121,7 @@ export function Footer() {
         {/* Oversized Architectural Watermark Typography */}
         <div
           aria-hidden="true"
-          className="select-none pt-6 pb-2 text-center"
+          className="select-none pt-6 pb-16 text-center sm:pb-2"
         >
           <p className="font-heading text-[13vw] font-extrabold leading-[0.82] tracking-[-0.04em] text-white/[0.05] lg:text-[154px]">
             MONTOLITE

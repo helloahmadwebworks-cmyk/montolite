@@ -114,10 +114,10 @@ function QuickViewContent({
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97, y: 12 }}
       transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
-      className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white shadow-[0_24px_64px_rgba(12,12,13,0.18)]"
+      className="relative z-10 flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[14px] border border-[#E3E1DC] bg-white shadow-[0_24px_64px_rgba(12,12,13,0.18)] sm:max-h-[90dvh] sm:rounded-[10px]"
     >
       {/* Top Bar */}
-      <div className="flex items-center justify-between border-b border-[#E3E1DC] bg-[#F7F7F5] px-6 py-3.5">
+      <div className="flex items-center justify-between border-b border-[#E3E1DC] bg-[#F7F7F5] px-4 py-3 sm:px-6 sm:py-3.5">
         <div className="flex flex-wrap items-center gap-3">
           <span
             translate="no"
@@ -142,7 +142,7 @@ function QuickViewContent({
       {/* Scrollable Body */}
       <div className="grid overflow-y-auto overscroll-contain md:grid-cols-12">
         {/* Left Studio Photo & Spec Sheet Action */}
-        <div className="border-b border-[#E3E1DC] bg-[#F7F7F5] p-6 md:col-span-5 md:border-r md:border-b-0">
+        <div className="border-b border-[#E3E1DC] bg-[#F7F7F5] p-4 sm:p-6 md:col-span-5 md:border-r md:border-b-0">
           <div className="overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white">
             <div className="relative aspect-[4/3] w-full">
               <ProductVisual
@@ -213,7 +213,7 @@ function QuickViewContent({
         </div>
 
         {/* Right Details & Spec Ledger */}
-        <div className="p-6 md:col-span-7">
+        <div className="p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 md:col-span-7">
           <h2
             id="quick-view-title"
             className="text-xl font-bold tracking-[-0.03em] text-[#0C0C0D] sm:text-2xl"
@@ -296,13 +296,14 @@ function QuickViewContent({
               </button>
               <input
                 type="number"
+                inputMode="numeric"
                 min={1}
                 value={quantity}
                 onChange={(e) =>
                   setQuantity(Math.max(1, Number(e.target.value) || 1))
                 }
                 aria-label="Quantity"
-                className="w-16 bg-transparent text-center font-mono text-sm font-medium text-[#0C0C0D] focus:outline-none tabular-nums"
+                className="w-16 bg-transparent text-center font-mono text-base font-medium text-[#0C0C0D] focus:outline-none tabular-nums sm:text-sm"
               />
               <button
                 type="button"
@@ -365,7 +366,7 @@ export function ProductQuickViewModal({
     <AnimatePresence>
       {product && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="quick-view-title"

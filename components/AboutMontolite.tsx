@@ -44,7 +44,7 @@ export function AboutMontolite() {
       >
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Sticky Editorial Headline + Framed Warehouse Visual (5 cols) */}
-          <div className="flex flex-col justify-between rounded-[10px] border border-[#E3E1DC] bg-[#F7F7F5] p-6 sm:p-8 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-[10px] border border-[#E3E1DC] bg-[#F7F7F5] p-5 sm:p-8 lg:col-span-5">
             <div>
               <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#5C5C60]">
                 CORPORATE PROFILE · UNITED ARAB EMIRATES

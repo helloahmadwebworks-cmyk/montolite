@@ -209,7 +209,7 @@ export function ProductComparison() {
           </div>
 
           <div
-            className="flex rounded-[6px] border border-[#E3E1DC] bg-white px-4"
+            className="grid grid-cols-1 divide-y divide-[#E3E1DC] rounded-[6px] border border-[#E3E1DC] bg-white sm:inline-flex sm:divide-y-0 sm:px-4"
             role="tablist"
             aria-label="Select cutter series to compare"
           >
@@ -218,7 +218,7 @@ export function ProductComparison() {
               role="tab"
               aria-selected={series === "f1-brooklyn"}
               onClick={() => setSeries("f1-brooklyn")}
-              className={`relative mr-6 py-3.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
+              className={`relative px-4 py-3.5 text-left text-xs font-semibold transition-colors cursor-pointer sm:mr-6 sm:px-0 sm:text-sm ${
                 series === "f1-brooklyn"
                   ? "text-[#0C0C0D]"
                   : "text-[#5C5C60] hover:text-[#0C0C0D]"
@@ -239,7 +239,7 @@ export function ProductComparison() {
               role="tab"
               aria-selected={series === "masterpiuma"}
               onClick={() => setSeries("masterpiuma")}
-              className={`relative py-3.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
+              className={`relative px-4 py-3.5 text-left text-xs font-semibold transition-colors cursor-pointer sm:px-0 sm:text-sm ${
                 series === "masterpiuma"
                   ? "text-[#0C0C0D]"
                   : "text-[#5C5C60] hover:text-[#0C0C0D]"
@@ -257,13 +257,18 @@ export function ProductComparison() {
           </div>
         </div>
 
+        {/* Mobile Scroll Cue */}
+        <p className="mt-6 font-mono text-[10.5px] uppercase tracking-wider text-[#5C5C60] sm:hidden">
+          Swipe table horizontally to compare all models →
+        </p>
+
         {/* Clean Framed Specification Table */}
-        <div className="mt-8 overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white">
+        <div className="mt-3 overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white sm:mt-8">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse text-left">
+            <table className="w-full min-w-[580px] border-collapse text-left sm:min-w-[680px]">
               <thead>
                 <tr className="border-b border-[#E3E1DC] bg-[#F7F7F5]">
-                  <th className="w-[220px] p-6 align-bottom">
+                  <th className="sticky left-0 z-10 w-[132px] border-r border-[#E3E1DC] bg-[#F7F7F5] p-3.5 align-bottom sm:static sm:w-[220px] sm:border-r-0 sm:p-6">
                     <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#5C5C60]">
                       PARAMETER
                     </span>
@@ -275,7 +280,7 @@ export function ProductComparison() {
                     const added = lastAddedKey === qKey;
 
                     return (
-                      <th key={col.key} className="border-l border-[#E3E1DC] p-6">
+                      <th key={col.key} className="border-l border-[#E3E1DC] p-3.5 sm:p-6">
                         <div className="flex items-baseline justify-between gap-2">
                           <span
                             translate="no"
@@ -322,13 +327,17 @@ export function ProductComparison() {
                     key={row.key}
                     className={idx % 2 === 0 ? "bg-white" : "bg-[#F7F7F5]/45"}
                   >
-                    <th className="border-b border-[#E3E1DC] px-6 py-4 text-xs font-semibold text-[#5C5C60]">
+                    <th
+                      className={`sticky left-0 z-10 border-r border-b border-[#E3E1DC] px-3.5 py-3 text-xs font-semibold text-[#5C5C60] sm:static sm:border-r-0 sm:px-6 sm:py-4 ${
+                        idx % 2 === 0 ? "bg-white" : "bg-[#FAF9F6] sm:bg-transparent"
+                      }`}
+                    >
                       {row.label}
                     </th>
                     {columns.map((col) => (
                       <td
                         key={`${col.key}-${row.key}`}
-                        className="border-b border-l border-[#E3E1DC] px-6 py-4 font-mono text-xs font-medium text-[#0C0C0D] tabular-nums"
+                        className="border-b border-l border-[#E3E1DC] px-3.5 py-3 font-mono text-xs font-medium text-[#0C0C0D] tabular-nums sm:px-6 sm:py-4"
                       >
                         {col.specs[row.key]}
                       </td>

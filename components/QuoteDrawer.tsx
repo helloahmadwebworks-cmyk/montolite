@@ -114,10 +114,10 @@ export function QuoteDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
-            className="relative z-10 flex h-full w-full max-w-[480px] flex-col border-l border-[#E3E1DC] bg-white shadow-[-20px_0_60px_rgba(12,12,13,0.16)]"
+            className="relative z-10 flex h-dvh w-full max-w-[480px] flex-col border-l border-[#E3E1DC] bg-white shadow-[-20px_0_60px_rgba(12,12,13,0.16)]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#E3E1DC] bg-[#F7F7F5] px-6 py-4">
+            <div className="flex items-center justify-between border-b border-[#E3E1DC] bg-[#F7F7F5] px-4 py-3.5 sm:px-6 sm:py-4">
               <div>
                 <h2
                   id="rfq-drawer-title"
@@ -141,7 +141,7 @@ export function QuoteDrawer() {
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-5">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5">
               {submittedRef ? (
                 <div className="rounded-[10px] border border-emerald-700/25 bg-emerald-50/60 p-6">
                   <div className="flex items-center gap-2.5 text-emerald-800">
@@ -279,6 +279,7 @@ export function QuoteDrawer() {
                           </button>
                           <input
                             type="number"
+                            inputMode="numeric"
                             min={1}
                             value={item.quantity}
                             onChange={(e) =>
@@ -288,7 +289,7 @@ export function QuoteDrawer() {
                               )
                             }
                             aria-label={`Quantity for ${item.name}`}
-                            className="w-16 bg-transparent text-center font-mono text-xs font-medium text-[#0C0C0D] focus:outline-none tabular-nums"
+                            className="w-16 bg-transparent text-center font-mono text-base font-medium text-[#0C0C0D] focus:outline-none tabular-nums sm:text-xs"
                           />
                           <button
                             type="button"
@@ -340,7 +341,7 @@ export function QuoteDrawer() {
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="e.g. Tariq Al Mansoori"
-                          className="mt-1 w-full rounded-[6px] border border-[#E3E1DC] bg-white px-3 py-2 text-sm text-[#0C0C0D] focus:border-[#0C0C0D] focus:outline-none"
+                          className="mt-1 w-full rounded-[6px] border border-[#E3E1DC] bg-white px-3 py-2 text-base text-[#0C0C0D] focus:border-[#0C0C0D] focus:outline-none sm:text-sm"
                         />
                       </div>
 
@@ -360,7 +361,7 @@ export function QuoteDrawer() {
                           value={companyName}
                           onChange={(e) => setCompanyName(e.target.value)}
                           placeholder="e.g. Emirates Stone & Fit-Out LLC"
-                          className="mt-1 w-full rounded-[6px] border border-[#E3E1DC] bg-white px-3 py-2 text-sm text-[#0C0C0D] focus:border-[#0C0C0D] focus:outline-none"
+                          className="mt-1 w-full rounded-[6px] border border-[#E3E1DC] bg-white px-3 py-2 text-base text-[#0C0C0D] focus:border-[#0C0C0D] focus:outline-none sm:text-sm"
                         />
                       </div>
 
@@ -381,7 +382,7 @@ export function QuoteDrawer() {
                           value={contactInfo}
                           onChange={(e) => setContactInfo(e.target.value)}
                           placeholder="procurement@company.ae or +971 50…"
-                          className="mt-1 w-full rounded-[6px] border border-[#E3E1DC] bg-white px-3 py-2 text-sm text-[#0C0C0D] focus:border-[#0C0C0D] focus:outline-none"
+                          className="mt-1 w-full rounded-[6px] border border-[#E3E1DC] bg-white px-3 py-2 text-base text-[#0C0C0D] focus:border-[#0C0C0D] focus:outline-none sm:text-sm"
                         />
                       </div>
 
@@ -399,7 +400,7 @@ export function QuoteDrawer() {
 
             {/* Footer Actions */}
             {items.length > 0 && !submittedRef && (
-              <div className="border-t border-[#E3E1DC] bg-[#F7F7F5] p-6">
+              <div className="border-t border-[#E3E1DC] bg-[#F7F7F5] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6">
                 <div className="space-y-2.5">
                   <a
                     href={whatsappUrl}

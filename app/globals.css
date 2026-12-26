@@ -35,7 +35,7 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
-    -webkit-tap-highlight-color: rgba(242, 140, 40, 0.16);
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -57,7 +57,19 @@
   }
 
   section[id] {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 74px;
+  }
+
+  @media (min-width: 640px) {
+    section[id] {
+      scroll-margin-top: 92px;
+    }
+  }
+
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   button,
@@ -65,6 +77,14 @@
   select,
   input[type="range"] {
     touch-action: manipulation;
+  }
+
+  @media (pointer: coarse) {
+    input:not([type="range"]),
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 
   ::selection {
@@ -113,6 +133,15 @@ input[type="range"].montolite-slider::-moz-range-thumb {
   background: #F28C28;
   border: 2px solid #0C0C0D;
   cursor: ew-resize;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

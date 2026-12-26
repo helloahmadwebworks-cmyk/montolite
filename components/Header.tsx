@@ -27,11 +27,11 @@ export function Header() {
       transition={{ duration: 0.6, ease: ARCHITECTURAL_EASE }}
       className="sticky top-0 z-40 w-full border-b border-[#E3E1DC] bg-[#F7F7F5]/95 backdrop-blur-md"
     >
-      <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[64px] max-w-[1280px] items-center justify-between gap-2 px-3.5 sm:h-[76px] sm:gap-4 sm:px-6 lg:px-8">
         {/* Left: Official ML MONTOLITE Circular Mark */}
         <a
           href="#"
-          className="shrink-0 rounded-[6px] focus-visible:outline-2"
+          className="min-w-0 shrink rounded-[6px] focus-visible:outline-2"
           aria-label="Montolite Building Material Trading LLC Home"
         >
           <MontoliteLogo />
@@ -63,7 +63,7 @@ export function Header() {
         </nav>
 
         {/* Far Right: Coordinate Micro-Label + Dark RFQ Button + Mobile Menu */}
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <span className="hidden font-mono text-[10px] uppercase tracking-wider text-[#5C5C60] xl:inline-block tabular-nums">
             DUBAI {COMPANY_INFO.coordinates}
           </span>
@@ -72,7 +72,7 @@ export function Header() {
             type="button"
             onClick={openDrawer}
             aria-label={`Open RFQ Basket (${totalItems} line items)`}
-            className="inline-flex items-center gap-2 rounded-[8px] border border-[#F28C28]/40 bg-[#0C0C0D] px-3.5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-wider text-white transition-colors duration-200 hover:border-[#F28C28] active:scale-[0.98] cursor-pointer whitespace-nowrap sm:px-4"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[8px] border border-[#F28C28]/40 bg-[#0C0C0D] px-2.5 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-white transition-colors duration-200 hover:border-[#F28C28] active:scale-[0.97] cursor-pointer whitespace-nowrap sm:gap-2 sm:px-4 sm:py-2.5"
           >
             <span
               className="h-2 w-2 rounded-full bg-[#F28C28]"
@@ -94,7 +94,7 @@ export function Header() {
               mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
             }
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#E3E1DC] bg-white text-[#0C0C0D] transition-colors hover:border-[#0C0C0D] lg:hidden cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#E3E1DC] bg-white text-[#0C0C0D] transition-colors active:scale-[0.97] hover:border-[#0C0C0D] sm:h-10 sm:w-10 lg:hidden cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" strokeWidth={1.6} />
@@ -115,13 +115,13 @@ export function Header() {
             transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
             className="overflow-hidden border-t border-[#E3E1DC] bg-[#F7F7F5] lg:hidden"
           >
-            <div className="mx-auto max-w-[1280px] divide-y divide-[#E3E1DC] px-4 py-2 sm:px-6">
+            <div className="mx-auto max-w-[1280px] divide-y divide-[#E3E1DC] px-4 py-2 pb-4 sm:px-6">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3.5 text-sm font-medium text-[#0C0C0D] hover:text-[#D97716]"
+                  className="flex min-h-[44px] items-center text-sm font-medium text-[#0C0C0D] active:text-[#D97716] hover:text-[#D97716]"
                 >
                   {link.label}
                 </a>
