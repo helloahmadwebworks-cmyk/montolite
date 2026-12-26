@@ -1,0 +1,143 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { MontoliteLogo } from "./MontoliteLogo";
+import { useQuote } from "@/context/QuoteContext";
+import { COMPANY_INFO } from "@/data/brands";
+import { ARCHITECTURAL_EASE } from "@/lib/motion";
+
+const NAV_LINKS = [
+  { label: "Products", href: "#catalog" },
+  { label: "Calculator", href: "#calculator" },
+  { label: "Compare", href: "#compare" },
+  { label: "Brands", href: "#brands" },
+  { label: "Contact", href: "#contact" },
+];
+
+export function Header() {
+  const { totalItems, totalUnits, openDrawer } = useQuote();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <motion.header
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: ARCHITECTURAL_EASE }}
+      className="sticky top-0 z-40 w-full border-b border-[#E3E1DC] bg-[#F7F7F5]/95 backdrop-blur-md"
+    >
+      <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        {/* Left: Official ML MONTOLITE Circular Mark */}
+        <a
+          href="#"
+          className="shrink-0 rounded-[6px] focus-visible:outline-2"
+          aria-label="Montolite Building Material Trading LLC Home"
+        >
+          <MontoliteLogo />
+        </a>
+
+        {/* Center-Right: Quiet Navigation Links Separated by Middle Dots */}
+        <nav
+          className="hidden items-center gap-3 lg:flex"
+          aria-label="Primary Navigation"
+        >
+          {NAV_LINKS.map((link, idx) => (
+            <React.Fragment key={link.href}>
+              <a
+                href={link.href}
+                className="rounded-[6px] px-1.5 py-1 text-[13px] font-medium text-[#0C0C0D]/80 transition-colors duration-200 hover:text-[#0C0C0D] whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+              {idx < NAV_LINKS.length - 1 && (
+                <span
+                  className="select-none text-[#CFCBC2]"
+                  aria-hidden="true"
+                >
+                  ·
+                </span>
+              )}
+            </React.Fragment>
+          ))}
+        </nav>
+
+        {/* Far Right: Coordinate Micro-Label + Dark RFQ Button + Mobile Menu */}
+        <div className="flex items-center gap-4">
+          <span className="hidden font-mono text-[10px] uppercase tracking-wider text-[#5C5C60] xl:inline-block tabular-nums">
+            DUBAI {COMPANY_INFO.coordinates}
+          </span>
+
+          <button
+            type="button"
+            onClick={openDrawer}
+            aria-label={`Open RFQ Basket (${totalItems} line items)`}
+            className="inline-flex items-center gap-2 rounded-[8px] border border-[#F28C28]/40 bg-[#0C0C0D] px-3.5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-wider text-white transition-colors duration-200 hover:border-[#F28C28] active:scale-[0.98] cursor-pointer whitespace-nowrap sm:px-4"
+          >
+            <span
+              className="h-2 w-2 rounded-full bg-[#F28C28]"
+              aria-hidden="true"
+            />
+            <span className="hidden sm:inline">RFQ BASKET</span>
+            <span className="sm:hidden">RFQ</span>
+            <span className="tabular-nums">[{totalItems}]</span>
+            {totalUnits > totalItems && (
+              <span className="sr-only">({totalUnits} total units)</span>
+            )}
+          </button>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={
+              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={mobileMenuOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#E3E1DC] bg-white text-[#0C0C0D] transition-colors hover:border-[#0C0C0D] lg:hidden cursor-pointer"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" strokeWidth={1.6} />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1.6} />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Dropdown Navigation */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
+            className="overflow-hidden border-t border-[#E3E1DC] bg-[#F7F7F5] lg:hidden"
+          >
+            <div className="mx-auto max-w-[1280px] divide-y divide-[#E3E1DC] px-4 py-2 sm:px-6">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-3.5 text-sm font-medium text-[#0C0C0D] hover:text-[#D97716]"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <div className="flex flex-wrap items-center justify-between gap-2 py-3.5 font-mono text-[11px] text-[#5C5C60]">
+                <a href={COMPANY_INFO.phoneHref} className="text-[#0C0C0D]">
+                  {COMPANY_INFO.phoneDisplay}
+                </a>
+                <a href={`mailto:${COMPANY_INFO.email}`}>
+                  {COMPANY_INFO.email}
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
+  );
+}

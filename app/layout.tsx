@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { Manrope, DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import "./globals.css";
+import { QuoteProvider } from "@/context/QuoteContext";
+import { MotionProvider } from "@/components/MotionProvider";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title:
+    "Montolite Building Material Trading LLC | Precision Tools & Pedestals — Dubai, U.A.E.",
+  description:
+    "Authorized UAE distributor for Brevetti Montolit, Impertek, BIHUI, Mapei, Saint-Gobain Weber, and Friction Safety. Supplying UAE contractors from WH-4, Al Quoz Industrial Area 4, Dubai.",
+  keywords: [
+    "Brevetti Montolit Dubai",
+    "Impertek Pedestals UAE",
+    "BIHUI Tiling Tools Dubai",
+    "Mapei UAE",
+    "Saint-Gobain Weber Dubai",
+    "Friction Safety Footwear Dubai",
+    "Al Quoz Building Materials",
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${manrope.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#F7F7F5] text-[#0C0C0D] font-sans antialiased">
+        <MotionProvider>
+          <QuoteProvider>{children}</QuoteProvider>
+        </MotionProvider>
+      </body>
+    </html>
+  );
+}
