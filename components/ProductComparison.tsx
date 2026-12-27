@@ -185,17 +185,17 @@ export function ProductComparison() {
   };
 
   return (
-    <section id="compare" className="border-b border-[#E3E1DC] bg-[#F7F7F5]">
+    <section id="compare" className="w-full overflow-x-hidden border-b border-[#E3E1DC] bg-[#F7F7F5]">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.75, ease: ARCHITECTURAL_EASE }}
-        className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+        className="mx-auto w-full max-w-[1440px] px-6 py-16 lg:px-10 lg:py-20"
       >
         {/* Header & Underlined Series Toggle */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
+          <div className="min-w-0">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#5C5C60]">
               Brevetti Montolit · Technical Matrix
             </p>
@@ -263,8 +263,8 @@ export function ProductComparison() {
         </p>
 
         {/* Clean Framed Specification Table */}
-        <div className="mt-3 overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white sm:mt-8">
-          <div className="overflow-x-auto">
+        <div className="mt-3 w-full max-w-full overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white sm:mt-8">
+          <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[580px] border-collapse text-left sm:min-w-[680px]">
               <thead>
                 <tr className="border-b border-[#E3E1DC] bg-[#F7F7F5]">

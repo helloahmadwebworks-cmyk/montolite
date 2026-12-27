@@ -8,17 +8,17 @@ import { ARCHITECTURAL_EASE } from "@/lib/motion";
 
 export function WarehouseContact() {
   return (
-    <section id="contact" className="border-b border-[#E3E1DC] bg-[#F7F7F5]">
+    <section id="contact" className="w-full overflow-x-hidden border-b border-[#E3E1DC] bg-[#F7F7F5]">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.75, ease: ARCHITECTURAL_EASE }}
-        className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+        className="mx-auto w-full max-w-[1440px] px-6 py-16 lg:px-10 lg:py-20"
       >
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Hairline Warehouse Contact Ledger (5 cols) */}
-          <div className="flex flex-col justify-between lg:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between lg:col-span-5">
             <div>
               <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#5C5C60]">
                 AL QUOZ WAREHOUSE &amp; TRADE COUNTER
@@ -91,7 +91,7 @@ export function WarehouseContact() {
           </div>
 
           {/* Right Framed Schematic Map Card (7 cols) */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white">
               <div className="flex items-center justify-between border-b border-[#262629] bg-[#0C0C0D] px-4 py-3.5 text-white sm:px-6 sm:py-4">
                 <div>

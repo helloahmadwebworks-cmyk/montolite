@@ -1,47 +1,47 @@
 import React from "react";
-import { COMPANY_INFO, PARTNER_BRANDS } from "@/data/brands";
+import { COMPANY_INFO, PRIMARY_BRANDS } from "@/data/brands";
 import { MontoliteLogo } from "./MontoliteLogo";
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden bg-[#0C0C0D] text-white">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <footer className="w-full overflow-hidden bg-[#0C0C0D] text-white">
+      <div className="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
         {/* Strict 4-Column Hairline Ledger */}
         <div className="grid gap-8 border-b border-[#262629] py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#262629] lg:py-0">
           {/* Col 1: Brand Identity */}
           <div className="border-b border-[#262629] pb-8 sm:pb-8 lg:border-b-0 lg:py-12 lg:pr-8">
             <MontoliteLogo inverted />
             <p className="mt-5 text-xs leading-relaxed text-[#A1A1A6]">
-              Authorized UAE distributor for tiling machinery, outdoor raised
-              flooring pedestals, construction chemicals, and EN ISO safety
-              footwear.
+              Authorized UAE distributor across Tools (Brevetti Montolit, BIHUI),
+              Construction Chemicals (MAPEI, Laticrete, Savito, Weber), and
+              EN ISO Safety Footwear.
             </p>
           </div>
 
-          {/* Col 2: Navigation Index */}
+          {/* Col 2: Divisions & Index */}
           <div className="border-b border-[#262629] pb-8 lg:border-b-0 lg:px-8 lg:py-12">
             <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#F28C28]">
-              INDEX
+              DIVISIONS
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs font-medium text-[#A1A1A6]">
               <li>
                 <a href="#catalog" className="transition-colors hover:text-white">
-                  Trade Supply Catalog
+                  Tools Division
                 </a>
               </li>
               <li>
-                <a href="#calculator" className="transition-colors hover:text-white">
-                  Impertek Pedestal Calculator
+                <a href="#catalog" className="transition-colors hover:text-white">
+                  Construction Chemicals
+                </a>
+              </li>
+              <li>
+                <a href="#catalog" className="transition-colors hover:text-white">
+                  PPE / Safety Shoes
                 </a>
               </li>
               <li>
                 <a href="#compare" className="transition-colors hover:text-white">
                   Side-by-Side Cutter Matrix
-                </a>
-              </li>
-              <li>
-                <a href="#about" className="transition-colors hover:text-white">
-                  Corporate Profile
                 </a>
               </li>
               <li>
@@ -52,13 +52,13 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Partner Manufacturers */}
+          {/* Col 3: Primary Partner Manufacturers */}
           <div className="border-b border-[#262629] pb-8 sm:border-b-0 lg:px-8 lg:py-12">
             <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#F28C28]">
-              MANUFACTURERS
+              PRIMARY BRANDS
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs font-medium text-[#A1A1A6]">
-              {PARTNER_BRANDS.map((brand) => (
+              {PRIMARY_BRANDS.map((brand) => (
                 <li key={brand.id}>
                   <a href="#brands" className="transition-colors hover:text-white">
                     {brand.name}

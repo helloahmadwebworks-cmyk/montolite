@@ -197,8 +197,8 @@ export function QuoteDrawer() {
                     RFQ Basket Empty
                   </h3>
                   <p className="mt-1.5 max-w-[30ch] text-xs leading-relaxed text-[#5C5C60]">
-                    Add machines, pedestals, tiling tools, chemicals, or safety
-                    footwear to generate a Dubai site quotation.
+                    Add tools, construction chemicals, or safety footwear to
+                    generate a Dubai site quotation, or contact our desk directly.
                   </p>
                   <div className="mt-6 flex flex-wrap justify-center gap-2.5">
                     <a
@@ -209,11 +209,15 @@ export function QuoteDrawer() {
                       Browse Catalog
                     </a>
                     <a
-                      href="#calculator"
-                      onClick={closeDrawer}
-                      className="rounded-[6px] border border-[#E3E1DC] bg-white px-4 py-2.5 text-xs font-semibold text-[#0C0C0D] hover:border-[#0C0C0D]"
+                      href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
+                        "Dear Montolite Building Material Trading LLC Sales Desk, I would like to request a trade quote."
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#E3E1DC] bg-white px-4 py-2.5 text-xs font-semibold text-[#0C0C0D] hover:border-[#0C0C0D]"
                     >
-                      Pedestal Calculator
+                      <MessageCircle className="h-3.5 w-3.5 text-[#F28C28]" />
+                      <span>WhatsApp Sales Desk</span>
                     </a>
                   </div>
                 </div>

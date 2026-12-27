@@ -6,19 +6,35 @@ import { Menu, X } from "lucide-react";
 import { MontoliteLogo } from "./MontoliteLogo";
 import { useQuote } from "@/context/QuoteContext";
 import { COMPANY_INFO } from "@/data/brands";
+import type { ProductCategory } from "@/data/products";
 import { ARCHITECTURAL_EASE } from "@/lib/motion";
 
-const NAV_LINKS = [
-  { label: "Products", href: "#catalog" },
-  { label: "Calculator", href: "#calculator" },
+interface HeaderProps {
+  onSelectDivision?: (category: ProductCategory) => void;
+}
+
+const NAV_ITEMS: Array<{
+  label: string;
+  href: string;
+  division?: ProductCategory;
+}> = [
+  { label: "Tools", href: "#catalog", division: "Tools Division" },
+  { label: "Chemicals", href: "#catalog", division: "Construction Chemicals" },
+  { label: "PPE", href: "#catalog", division: "PPE / Safety Shoes" },
   { label: "Compare", href: "#compare" },
-  { label: "Brands", href: "#brands" },
   { label: "Contact", href: "#contact" },
 ];
 
-export function Header() {
+export function Header({ onSelectDivision }: HeaderProps) {
   const { totalItems, totalUnits, openDrawer } = useQuote();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleNavClick = (division?: ProductCategory) => {
+    if (division && onSelectDivision) {
+      onSelectDivision(division);
+    }
+    setMobileMenuOpen(false);
+  };
 
   return (
     <motion.header
@@ -27,8 +43,8 @@ export function Header() {
       transition={{ duration: 0.6, ease: ARCHITECTURAL_EASE }}
       className="sticky top-0 z-40 w-full border-b border-[#E3E1DC] bg-[#F7F7F5]/95 backdrop-blur-md"
     >
-      <div className="mx-auto flex h-[64px] max-w-[1280px] items-center justify-between gap-2 px-3.5 sm:h-[76px] sm:gap-4 sm:px-6 lg:px-8">
-        {/* Left: Official ML MONTOLITE Circular Mark */}
+      <div className="mx-auto flex h-[68px] w-full max-w-[1440px] items-center justify-between gap-3 px-6 sm:h-[76px] sm:gap-4 lg:px-10">
+        {/* Left: Official Stenciled MONTOLITE Wordmark */}
         <a
           href="#"
           className="min-w-0 shrink rounded-[6px] focus-visible:outline-2"
@@ -37,20 +53,21 @@ export function Header() {
           <MontoliteLogo />
         </a>
 
-        {/* Center-Right: Quiet Navigation Links Separated by Middle Dots */}
+        {/* Center-Right: Core Division & Utility Navigation */}
         <nav
           className="hidden items-center gap-3 lg:flex"
           aria-label="Primary Navigation"
         >
-          {NAV_LINKS.map((link, idx) => (
-            <React.Fragment key={link.href}>
+          {NAV_ITEMS.map((link, idx) => (
+            <React.Fragment key={link.label}>
               <a
                 href={link.href}
+                onClick={() => handleNavClick(link.division)}
                 className="rounded-[6px] px-1.5 py-1 text-[13px] font-medium text-[#0C0C0D]/80 transition-colors duration-200 hover:text-[#0C0C0D] whitespace-nowrap"
               >
                 {link.label}
               </a>
-              {idx < NAV_LINKS.length - 1 && (
+              {idx < NAV_ITEMS.length - 1 && (
                 <span
                   className="select-none text-[#CFCBC2]"
                   aria-hidden="true"
@@ -115,12 +132,12 @@ export function Header() {
             transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
             className="overflow-hidden border-t border-[#E3E1DC] bg-[#F7F7F5] lg:hidden"
           >
-            <div className="mx-auto max-w-[1280px] divide-y divide-[#E3E1DC] px-4 py-2 pb-4 sm:px-6">
-              {NAV_LINKS.map((link) => (
+            <div className="mx-auto w-full max-w-[1440px] divide-y divide-[#E3E1DC] px-6 py-2 pb-4">
+              {NAV_ITEMS.map((link) => (
                 <a
-                  key={link.href}
+                  key={link.label}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => handleNavClick(link.division)}
                   className="flex min-h-[44px] items-center text-sm font-medium text-[#0C0C0D] active:text-[#D97716] hover:text-[#D97716]"
                 >
                   {link.label}

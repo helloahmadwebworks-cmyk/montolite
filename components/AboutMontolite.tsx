@@ -7,44 +7,44 @@ import { ARCHITECTURAL_EASE } from "@/lib/motion";
 
 const CREDENTIALS_LEDGER = [
   {
-    code: "01 / ITALY",
-    manufacturer: "Brevetti Montolit SpA (Since 1946)",
+    code: "01 / TOOLS",
+    manufacturer: "Brevetti Montolit SpA (Italy) & BIHUI Tools",
     specification:
-      "International patented cutting and drilling systems; European Golden Mercury and World Golden Ercole award recipient.",
+      "Manual & electric tile cutters, large-format slab handling & robotics, diamond blades, heavy-duty mixers, and variable angle grinders.",
   },
   {
-    code: "02 / VENICE",
-    manufacturer: "Impertek Outdoor Pedestal Systems",
+    code: "02 / CHEMICALS",
+    manufacturer: "MAPEI · Laticrete · Savito · Saint-Gobain Weber",
     specification:
-      "1,000 kg static load capacity per pedestal across BalancePro (25–1,025 mm), MiniPro (25–50 mm), and Lunar Support.",
+      "C2TE S1/S2 porcelain tile adhesives, epoxy & cementitious grouts, waterproofing membranes, renders, plasters, sealants, and concrete repair.",
   },
   {
-    code: "03 / PRO TOOLS",
-    manufacturer: "BIHUI Professional Tiling Range",
+    code: "03 / PPE",
+    manufacturer: "Friction Safety — EN ISO 20345:2022 Safety Shoes",
     specification:
-      "Over 100 jobsite tools spanning 1800W mixers, 120L batch stations, 1200W variable grinders, and tile leveling systems.",
+      "EN ISO 20345:2022 & IS 15298:2016 certified 200J alloy steel toe caps, steel plate mid-soles, oil/heat/water resistance across genuine leather and Flyknit.",
   },
   {
-    code: "04 / EN ISO PPE",
-    manufacturer: "Friction Safety Footwear",
+    code: "04 / TRADE DESK",
+    manufacturer: "WH-4, Al Quoz Industrial Area 4 — Dubai, U.A.E.",
     specification:
-      "EN ISO 20345:2022 & IS 15298:2016 certified 200J alloy steel toe caps, steel plate mid-soles, oil/heat/water resistance.",
+      "Ready warehouse stockyard supporting forklift pallet loading, counter pickup, and same-day site dispatch across all Emirates.",
   },
 ];
 
 export function AboutMontolite() {
   return (
-    <section id="about" className="border-b border-[#E3E1DC] bg-white">
+    <section id="about" className="w-full overflow-x-hidden border-b border-[#E3E1DC] bg-white">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.75, ease: ARCHITECTURAL_EASE }}
-        className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+        className="mx-auto w-full max-w-[1440px] px-6 py-16 lg:px-10 lg:py-20"
       >
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Sticky Editorial Headline + Framed Warehouse Visual (5 cols) */}
-          <div className="flex flex-col justify-between rounded-[10px] border border-[#E3E1DC] bg-[#F7F7F5] p-5 sm:p-8 lg:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between rounded-[10px] border border-[#E3E1DC] bg-[#F7F7F5] p-5 sm:p-8 lg:col-span-5">
             <div>
               <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#5C5C60]">
                 CORPORATE PROFILE · UNITED ARAB EMIRATES
@@ -71,7 +71,7 @@ export function AboutMontolite() {
           </div>
 
           {/* Right Narrow Reading Column + 4-Row Specification Ledger (7 cols) */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="max-w-[60ch] space-y-5 text-base leading-relaxed text-[#5C5C60]">
               <p className="text-lg font-medium text-[#0C0C0D]">
                 Montolite Building Material Trading LLC supplies UAE main
@@ -80,10 +80,9 @@ export function AboutMontolite() {
               </p>
               <p>
                 Every line in our stockyard is backed by authorized manufacturer
-                distribution across six European and international brands —
-                matching project BOQs from slab handling robotics and exterior
-                podium pedestals to structural concrete repair and site safety
-                footwear.
+                distribution across our three primary divisions — Tools,
+                Construction Chemicals, and Safety PPE — matched directly to UAE
+                contractor project BOQs.
               </p>
             </div>
 

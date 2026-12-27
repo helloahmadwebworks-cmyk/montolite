@@ -2,21 +2,15 @@ import type { BrandId } from "./brands";
 
 export type ProductCategory =
   | "All"
-  | "Tile Cutters"
-  | "Slab Handling"
-  | "Pedestals"
-  | "Tiling Tools"
-  | "Chemicals"
-  | "Safety Footwear";
+  | "Tools Division"
+  | "Construction Chemicals"
+  | "PPE / Safety Shoes";
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   "All",
-  "Tile Cutters",
-  "Slab Handling",
-  "Pedestals",
-  "Tiling Tools",
-  "Chemicals",
-  "Safety Footwear",
+  "Tools Division",
+  "Construction Chemicals",
+  "PPE / Safety Shoes",
 ];
 
 export interface ProductSpec {
@@ -37,6 +31,7 @@ export interface ProductItem {
   brandId: BrandId;
   brandName: string;
   category: Exclude<ProductCategory, "All">;
+  discipline: string;
   summary: string;
   description: string;
   image: string;
@@ -50,14 +45,17 @@ export interface ProductItem {
 }
 
 export const PRODUCTS: ProductItem[] = [
-  // 1. TILE & STONE CUTTERS (Brevetti Montolit)
+  // =========================================================================
+  // DIVISION 01: TOOLS DIVISION (Brevetti Montolit & BIHUI)
+  // =========================================================================
   {
     id: "montolit-masterpiuma-63bpcl",
     modelCode: "63BPCL",
     name: "MasterPiuma 63BPCL Manual Tile Cutter",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tile Cutters",
+    category: "Tools Division",
+    discipline: "Tile Cutters",
     summary:
       "100% Made in Italy manual tile cutter for 0–22 mm ceramic, porcelain, glass tile, and glass mosaic.",
     description:
@@ -93,7 +91,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "MasterPiuma 125BPCL Large-Format Tile Cutter",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tile Cutters",
+    category: "Tools Division",
+    discipline: "Tile Cutters",
     summary:
       "Heavy-duty 125 cm manual cutter with dual folding support arms for 0–22 mm porcelain and glass slabs.",
     description:
@@ -129,7 +128,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "Power 5 'All in One' & ATLAS Support",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tile Cutters",
+    category: "Tools Division",
+    discipline: "Tile Cutters",
     summary:
       "Patented Power 5 manual slab cutting architecture paired with ATLAS double-adjustment elastic supports.",
     description:
@@ -162,7 +162,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "F1 Brooklyn Electric Wet Tile Cutter",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tile Cutters",
+    category: "Tools Division",
+    discipline: "Electric Saws",
     summary:
       "2.2 kW / 3hp galvanized steel bridge saw with 250 mm diamond blade in four lengths (101–181 cm).",
     description:
@@ -212,7 +213,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "Flash Line FL3 & Table-One Slab System",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tile Cutters",
+    category: "Tools Division",
+    discipline: "Slab Cutters",
     summary:
       "Manual slab cutter up to 340 cm designed with Polytechnic University of Milan, with 3WD titanium wheels.",
     description:
@@ -246,7 +248,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "DNA / Xamuray / JollyMont / TC-HD Discs",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tile Cutters",
+    category: "Tools Division",
+    discipline: "Diamond Blades",
     summary:
       "Italian sintered diamond blades (DNA, Xamuray, CPJ250 JollyMont 45°, TC-HD) & Titanium Gold core bits.",
     description:
@@ -276,15 +279,14 @@ export const PRODUCTS: ProductItem[] = [
     applications: ["45° Chamfering", "Dry Grinding", "Wet Bridge Saws", "Core Drilling"],
     searchAliases: ["DNA", "Xamuray", "JollyMont", "CPJ250", "TC-HD", "Core Bits", "Flexmont"],
   },
-
-  // 2. SLAB HANDLING & ROBOTICS (Brevetti Montolit / GECO)
   {
     id: "montolit-superlift-frame",
     modelCode: "SUPERLIFT",
     name: "Superlift Telescopic Slab Frame",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Slab Handling",
+    category: "Tools Division",
+    discipline: "Slab Handling",
     summary:
       "Telescopic galvanized steel frame with 4+ repositionable vacuum suction cups preventing slab flex.",
     description:
@@ -313,7 +315,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "GOAL EVO 260kg Multi-Purpose Slab Cart",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Slab Handling",
+    category: "Tools Division",
+    discipline: "Slab Handling",
     summary:
       "260 kg max-load slab cart featuring Position 1 Handling & Position 2 Back-Buttering Adhesive tilt.",
     description:
@@ -342,7 +345,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "Gecone e-Power & GECO Electronic Vacuum Cups",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Slab Handling",
+    category: "Tools Division",
+    discipline: "Slab Handling",
     summary:
       "Electronic vacuum lifters (8–16 hr runtime, up to 200 kg load) with digital readout & special no-stamp red rubber.",
     description:
@@ -376,7 +380,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "Battilone 20V Brushless Slab Vibration Compactor",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Slab Handling",
+    category: "Tools Division",
+    discipline: "Slab Handling",
     summary:
       "20V brushless 5-speed vibration compactor with Ø 160 mm no-stamp red rubber pad for void-free slab bedding.",
     description:
@@ -405,7 +410,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "GECO-Robot Electric Slab & Glass Lifting Robot",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit / GECO",
-    category: "Slab Handling",
+    category: "Tools Division",
+    discipline: "Slab Robotics",
     summary:
       "3.25 m vertical lifting robot with 190 kg capacity, 6 × Ø 250 mm vacuum cups, and 770 kg chassis.",
     description:
@@ -431,111 +437,14 @@ export const PRODUCTS: ProductItem[] = [
     applications: ["Double-Height Lobbies", "Curtain Wall Glass", "Heavy Stone Panels"],
     searchAliases: ["GECO", "GECO-Robot", "3.25 m", "190 kg", "770 kg"],
   },
-
-  // 3. RAISED FLOORING PEDESTALS (Impertek)
-  {
-    id: "impertek-balancepro",
-    modelCode: "BALANCEPRO",
-    name: "Impertek BalancePro Pedestal System",
-    brandId: "impertek",
-    brandName: "Impertek",
-    category: "Pedestals",
-    summary:
-      "1,000 kg load-rated self-levelling raised flooring pedestal covering 25–1,025 mm elevations (Made in Venice).",
-    description:
-      "Global benchmark outdoor raised flooring system featuring automatic self-levelling head, top-key height adjustment, and fix & twist lock ring. Supports 1,000 kg across 25 mm to 1,025 mm.",
-    image: "/images/cat-pedestals.jpg",
-    stockStatus: "In Stock · Al Quoz WH-4",
-    unitLabel: "unit",
-    keySpecs: [
-      { label: "Load Rating", value: "1,000 kg" },
-      { label: "Elevation", value: "25–1,025 mm" },
-      { label: "Head", value: "Self-Levelling" },
-    ],
-    fullSpecs: [
-      { label: "System Family", value: "Impertek BalancePro (Sizes A–F + BP Extensions)" },
-      { label: "Static Load Capacity", value: "1,000 kg per pedestal" },
-      { label: "Height Range", value: "25 mm to 1,025 mm" },
-      { label: "Features", value: "Self-levelling head · Top adjustment · Fix & twist lock ring" },
-      { label: "Wiring & Drainage", value: "Integrated under-slab service & drainage void" },
-      { label: "Origin", value: "Made in Venice, Italy" },
-    ],
-    applications: ["Rooftop Podiums", "20mm Porcelain Pavers", "Terraces & Plazas"],
-    searchAliases: ["BalancePro", "Impertek", "1000 kg", "25-1025", "Self-levelling"],
-  },
-  {
-    id: "impertek-minipro",
-    modelCode: "MINIPRO",
-    name: "Impertek MiniPro Low-Profile Pedestal",
-    brandId: "impertek",
-    brandName: "Impertek",
-    category: "Pedestals",
-    summary:
-      "Ultra-low 25–50 mm pedestal supporting 1,000 kg with a single double-function tile & rail/decking head.",
-    description:
-      "3-in-One compact pedestal delivering all BalancePro features in a 25–50 mm profile. Features a 150 mm double-function head that receives ceramic pavers or timber/aluminum decking rails.",
-    image: "/images/pdf/prod-minipro.jpg",
-    stockStatus: "In Stock · Al Quoz WH-4",
-    unitLabel: "unit",
-    keySpecs: [
-      { label: "Load Rating", value: "1,000 kg" },
-      { label: "Elevation", value: "25–50 mm" },
-      { label: "Head Width", value: "150 mm Dual" },
-    ],
-    fullSpecs: [
-      { label: "System Family", value: "Impertek MiniPro (3-in-One)" },
-      { label: "Static Load Capacity", value: "1,000 kg per pedestal" },
-      { label: "Height Range", value: "25 – 37.5 mm (Base) / 37.5 – 50 mm (with MiniDome)" },
-      { label: "Head Design", value: "150 mm same-head double function (Tile + Rail/Decking)" },
-      { label: "Origin", value: "Made in Venice, Italy" },
-    ],
-    applications: ["Low Threshold Balconies", "Timber & WPC Decking", "Renovations"],
-    searchAliases: ["MiniPro", "Impertek", "25-50 mm", "Decking Head", "MiniDome"],
-  },
-  {
-    id: "impertek-lunar-support",
-    modelCode: "SL401 / SL402 / SL403",
-    name: "Impertek Lunar Support with Perimeter Clip",
-    brandId: "impertek",
-    brandName: "Impertek",
-    category: "Pedestals",
-    summary:
-      "Patented adjustable external support (40–180 mm) with PSL80 extension and CSL05 perimeter clip kit.",
-    description:
-      "Modular square-base pedestal for clean parapet and pool edge detailing across tile and decking installations. Compatible with 80 mm PSL80 extension and patented CSL05 perimeter side clip kit.",
-    image: "/images/pdf/prod-lunar-support.jpg",
-    stockStatus: "In Stock · Al Quoz WH-4",
-    unitLabel: "unit",
-    keySpecs: [
-      { label: "SL401", value: "40–60 mm" },
-      { label: "SL402", value: "60–100 mm" },
-      { label: "SL403", value: "100–180 mm" },
-    ],
-    fullSpecs: [
-      { label: "Models", value: "SL401 (40–60mm) / SL402 (60–100mm) / SL403 (100–180mm)" },
-      { label: "Extensions", value: "PSL80 Extension (+80 mm)" },
-      { label: "Edge Closure", value: "Patented CSL05 Perimeter Side Clip Kit" },
-      { label: "Compatibility", value: "Tile & Decking dual application" },
-      { label: "Origin", value: "Made in Venice, Italy" },
-    ],
-    variants: [
-      { code: "SL401", label: "SL401 (40–60 mm)", detail: "40 to 60 mm elevation" },
-      { code: "SL402", label: "SL402 (60–100 mm)", detail: "60 to 100 mm elevation" },
-      { code: "SL403", label: "SL403 (100–180 mm)", detail: "100 to 180 mm elevation" },
-      { code: "CSL05-CLIP", label: "CSL05 Perimeter Clip", detail: "Side riser clip kit" },
-    ],
-    applications: ["Perimeter Edges", "Pool Decks", "Step Risers"],
-    searchAliases: ["Lunar Support", "SL401", "SL402", "SL403", "PSL80", "CSL05", "Perimeter Clip"],
-  },
-
-  // 4. PROFESSIONAL TILING TOOLS (BIHUI)
   {
     id: "bihui-tile-leveling-system",
     modelCode: "TLS-SYSTEM",
     name: "BIHUI Tile Leveling & Spin Level System",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tiling Tools",
+    category: "Tools Division",
+    discipline: "Tiling Tools",
     summary:
       "Spin Level Base (18mm / 35mm), Reusable Leveling System (1.5–6mm joint), and Horseshoe Shims (1–3mm).",
     description:
@@ -570,7 +479,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI 19L Grout Cleaning Bucket & Floats",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tiling Tools",
+    category: "Tools Division",
+    discipline: "Tiling Tools",
     summary:
       "19L mobile washboy bucket with triple wringer rollers, wheels, heavy-duty grid, and Switchable Sponge Floats.",
     description:
@@ -599,7 +509,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI Notched & Switchable Trowel System",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tiling Tools",
+    category: "Tools Division",
+    discipline: "Tiling Tools",
     summary:
       "0.7–0.8 mm stainless steel notched trowels (PTSB, PTSM 480mm, 8-Pc Switchable Set) with 6–20 mm notches.",
     description:
@@ -632,7 +543,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI MMB1800 Electric Handheld Mixer",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tiling Tools",
+    category: "Tools Division",
+    discipline: "Mixers",
     summary:
       "1800W twin-handle mixer (230V/50Hz, 250–800 RPM) with 140 × 600 mm M14 paddle for 22 Gal batches.",
     description:
@@ -662,7 +574,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI B-MAX 120 Portable Mortar Mixer",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tiling Tools",
+    category: "Tools Division",
+    discipline: "Mixers",
     summary:
       "120L drum capacity / 100L working mix capacity with removable paddles and lid socket opener.",
     description:
@@ -695,7 +608,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI AG1200 Variable Angle Grinder",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tiling Tools",
+    category: "Tools Division",
+    discipline: "Grinders",
     summary:
       "1200W constant-speed soft-start grinder with 6 variable gears (3,000–11,000 RPM) and 3M cord.",
     description:
@@ -724,14 +638,17 @@ export const PRODUCTS: ProductItem[] = [
     searchAliases: ["AG1200", "AGMN100", "1200W", "Angle Grinder", "Concrete Floor Grinder", "3000-11000"],
   },
 
-  // 5. CONSTRUCTION CHEMICALS (Mapei & Saint-Gobain Weber)
+  // =========================================================================
+  // DIVISION 02: CONSTRUCTION CHEMICALS (MAPEI, Laticrete, Savito, Weber)
+  // =========================================================================
   {
     id: "mapei-adhesives-grouts",
     modelCode: "MAP-ADHESIVE",
-    name: "Mapei Adhesives & Grouts Range",
+    name: "MAPEI Adhesives & Grouts Range",
     brandId: "mapei",
-    brandName: "Mapei",
-    category: "Chemicals",
+    brandName: "MAPEI",
+    category: "Construction Chemicals",
+    discipline: "Adhesives & Grouts",
     summary:
       "C2TE S1/S2 deformable porcelain adhesives and anti-efflorescence cementitious & epoxy grouts.",
     description:
@@ -752,15 +669,152 @@ export const PRODUCTS: ProductItem[] = [
       { label: "UAE Climate Rating", value: "Extended open time for high ambient heat" },
     ],
     applications: ["Porcelain Slabs", "Swimming Pools", "External Facades"],
-    searchAliases: ["Mapei", "Adhesives", "Grouts", "Keraflex", "Ultracolor", "Kerapoxy"],
+    searchAliases: ["Mapei", "MAPEI", "Adhesives", "Grouts", "Keraflex", "Ultracolor", "Kerapoxy"],
+  },
+  {
+    id: "laticrete-platinum-adhesives",
+    modelCode: "LAT-254-ADH",
+    name: "Laticrete 254 Platinum & Tile Adhesives",
+    brandId: "laticrete",
+    brandName: "Laticrete",
+    category: "Construction Chemicals",
+    discipline: "Adhesives & Grouts",
+    summary:
+      "High-strength polymer-fortified thin-set and medium-bed adhesives for submerged porcelain, granite, and glass.",
+    description:
+      "Ultimate one-step polymer-fortified mortar engineered for heavy large-format porcelain slabs, natural marble, moisture-sensitive stone, and exterior UAE facade installations.",
+    image: "/images/cat-chemicals.jpg",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "bag",
+    keySpecs: [
+      { label: "Standard", value: "EN 12004 C2TES1" },
+      { label: "Rating", value: "ANSI A118.15" },
+      { label: "Pack", value: "20 kg / 25 kg" },
+    ],
+    fullSpecs: [
+      { label: "Discipline", value: "Adhesives & Thin-Set Mortars (Laticrete)" },
+      { label: "Classification", value: "EN 12004 C2TES1 & ANSI A118.15 Ultimate" },
+      { label: "Immersion", value: "Approved for continuous submerged pool & fountain duty" },
+      { label: "Substrates", value: "Concrete, Cement Backer, Masonry, Over-Tiling" },
+      { label: "Colors", value: "Grey & White high-whiteness silica formulations" },
+    ],
+    variants: [
+      { code: "LAT-254-GREY", label: "254 Platinum Grey (20kg)", detail: "Exterior & pool grade" },
+      { code: "LAT-254-WHITE", label: "254 Platinum White (20kg)", detail: "Marble & glass mosaic" },
+      { code: "LAT-335-S1", label: "335 Super Flex (25kg)", detail: "S1 deformable slab mortar" },
+    ],
+    applications: ["Mega Porcelain", "Pools & Spas", "Exterior Facades", "Natural Stone"],
+    searchAliases: ["Laticrete", "254 Platinum", "335", "Tile Adhesive", "Stone Mortar", "ANSI A118.15"],
+  },
+  {
+    id: "laticrete-hydroban-grouts",
+    modelCode: "LAT-HYDRO-EPOXY",
+    name: "Laticrete Hydro Ban Waterproofing & SpectraLOCK Grout",
+    brandId: "laticrete",
+    brandName: "Laticrete",
+    category: "Construction Chemicals",
+    discipline: "Waterproofing & Grouts",
+    summary:
+      "Ready-to-use crack-isolation waterproofing membrane paired with stainproof industrial epoxy & cementitious grouts.",
+    description:
+      "Fast-curing liquid waterproofing membrane allowing flood testing within hours, combined with chemical-resistant SpectraLOCK epoxy grouts for commercial kitchens, wet rooms, and luxury residences.",
+    image: "/images/pdf/chem-waterproofing.jpg",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "pail / kit",
+    keySpecs: [
+      { label: "Membrane", value: "ANSI A118.10" },
+      { label: "Grout Type", value: "Epoxy / CG2WA" },
+      { label: "Curing", value: "Fast Flood Test" },
+    ],
+    fullSpecs: [
+      { label: "Discipline", value: "Waterproofing & High-Performance Grouts" },
+      { label: "Membrane", value: "Single-component crack-bridging liquid rubber (Hydro Ban)" },
+      { label: "Epoxy Grout", value: "Non-sag stainproof SpectraLOCK PRO Premium" },
+      { label: "Hygiene", value: "Antimicrobial protection for wet areas & hospitals" },
+    ],
+    variants: [
+      { code: "LAT-HB-19L", label: "Hydro Ban 19L Pail", detail: "Liquid crack-isolation membrane" },
+      { code: "LAT-SL-GROUT", label: "SpectraLOCK Grout Kit", detail: "Stainproof epoxy joint system" },
+    ],
+    applications: ["Wet Rooms & Showers", "Commercial Kitchens", "Terraces & Pools"],
+    searchAliases: ["Laticrete", "Hydro Ban", "SpectraLOCK", "Waterproofing", "Epoxy Grout"],
+  },
+  {
+    id: "savito-adhesives-mortars",
+    modelCode: "SAV-PLASTER-ADH",
+    name: "Savito Premixed Tile Adhesives, Plasters & Mortars",
+    brandId: "savito",
+    brandName: "Savito",
+    category: "Construction Chemicals",
+    discipline: "Mortars & Plasters",
+    summary:
+      "GCC-formulated premixed wall renders, blockwork masonry mortars, skim coats, and polymer tile adhesives.",
+    description:
+      "High-yield UAE site-ready dry-mix mortars engineered for rapid plastering, masonry block laying, facade rendering, and reliable ceramic & porcelain tile installation in desert conditions.",
+    image: "/images/pdf/chem-repair.jpg",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "bag",
+    keySpecs: [
+      { label: "Formulation", value: "UAE Site Mix" },
+      { label: "Application", value: "Hand / Spray" },
+      { label: "Pack", value: "25 kg / 50 kg" },
+    ],
+    fullSpecs: [
+      { label: "Discipline", value: "Mortars, Renders & Tile Adhesives (Savito)" },
+      { label: "Tile Adhesives", value: "Normal & Flexible C1 / C2 polymer-modified grades" },
+      { label: "Plasters & Renders", value: "Internal/external machine-sprayable cement plaster" },
+      { label: "Blockwork & Skim", value: "Premixed masonry mortar & smooth finishing coat" },
+      { label: "Climate Spec", value: "High water retention for UAE ambient temperatures" },
+    ],
+    variants: [
+      { code: "SAV-ADH-C2", label: "Savito Flex Tile Adhesive", detail: "25 kg polymer-modified" },
+      { code: "SAV-PLASTER-50", label: "Savito Premix Plaster", detail: "50 kg wall render / spray" },
+      { code: "SAV-SKIM-25", label: "Savito Smooth Finish Coat", detail: "25 kg internal/external skim" },
+    ],
+    applications: ["Blockwork & Rendering", "Ceramic & Porcelain Fixing", "Residential & Tower Shells"],
+    searchAliases: ["Savito", "Mortars", "Plaster", "Render", "Tile Adhesive", "Skim Coat"],
+  },
+  {
+    id: "savito-grouts-waterproofing",
+    modelCode: "SAV-GROUT-WP",
+    name: "Savito Tile Grouts & Cementitious Waterproofing",
+    brandId: "savito",
+    brandName: "Savito",
+    category: "Construction Chemicals",
+    discipline: "Waterproofing & Grouts",
+    summary:
+      "Color-fast cementitious joint fillers (1–6 mm / 3–12 mm) and 2K flexible tanking waterproofing slurries.",
+    description:
+      "Cost-effective project packages covering architectural tile grouts and flexible polymer-modified cementitious waterproofing slurries for wet areas, balconies, and water-retaining structures.",
+    image: "/images/pdf/chem-sealants.jpg",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "bag / kit",
+    keySpecs: [
+      { label: "Joint Width", value: "1–12 mm" },
+      { label: "Waterproof", value: "2K Slurry" },
+      { label: "Pack", value: "5 kg / 20 kg" },
+    ],
+    fullSpecs: [
+      { label: "Discipline", value: "Tile Grouts & Waterproofing (Savito)" },
+      { label: "Tile Grout", value: "Polymer-enhanced water-repellent colored cementitious grout" },
+      { label: "Waterproofing", value: "Two-component flexible acrylic-cementitious slurry" },
+      { label: "Compliance", value: "Non-toxic potable tank & bathroom wet-area compatible" },
+    ],
+    variants: [
+      { code: "SAV-GROUT-5KG", label: "Savito Tile Grout (5kg)", detail: "Narrow & wide joint colors" },
+      { code: "SAV-WP-2K", label: "Savito 2K Waterproofing Kit", detail: "Bathrooms, tanks & roofs" },
+    ],
+    applications: ["Bathrooms & Wet Areas", "Balconies", "Masonry Waterproofing"],
+    searchAliases: ["Savito", "Grout", "Waterproofing", "Slurry", "Joint Filler"],
   },
   {
     id: "weber-joint-sealants",
-    modelCode: "MAP-WEB-SEALANT",
-    name: "Mapei & Weber Joint Sealants",
+    modelCode: "WEB-SEALANT",
+    name: "Saint-Gobain Weber & MAPEI Joint Sealants",
     brandId: "weber",
     brandName: "Saint-Gobain Weber",
-    category: "Chemicals",
+    category: "Construction Chemicals",
+    discipline: "Joint Sealants",
     summary:
       "Elastomeric polyurethane, neutral-cure silicone, and structural movement joint sealants.",
     description:
@@ -774,7 +828,7 @@ export const PRODUCTS: ProductItem[] = [
       { label: "Pack", value: "600 ml / 310 ml" },
     ],
     fullSpecs: [
-      { label: "Discipline", value: "Joint Sealants (Mapei & Saint-Gobain Weber)" },
+      { label: "Discipline", value: "Joint Sealants (Saint-Gobain Weber & MAPEI)" },
       { label: "Movement Capability", value: "Up to ±25% ISO 11600 F25LM" },
       { label: "UV Stability", value: "High weather & yellowing resistance for UAE sun" },
       { label: "Format", value: "600 ml foil sausages & 310 ml cartridges" },
@@ -784,11 +838,12 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "weber-grouting-anchoring",
-    modelCode: "WEB-MAP-ANCHOR",
-    name: "Grouting & Anchoring Systems",
+    modelCode: "WEB-ANCHOR",
+    name: "Saint-Gobain Weber Grouting & Anchoring Systems",
     brandId: "weber",
     brandName: "Saint-Gobain Weber",
-    category: "Chemicals",
+    category: "Construction Chemicals",
+    discipline: "Grouting & Anchoring",
     summary:
       "Non-shrink precision cementitious grouts and high-strength chemical epoxy anchoring systems.",
     description:
@@ -802,77 +857,55 @@ export const PRODUCTS: ProductItem[] = [
       { label: "Base", value: "Cement / Epoxy" },
     ],
     fullSpecs: [
-      { label: "Discipline", value: "Grouting & Anchoring (Weber / Mapei)" },
+      { label: "Discipline", value: "Grouting & Anchoring (Saint-Gobain Weber)" },
       { label: "Compressive Strength", value: "> 70 MPa at 28 days (ASTM C1107)" },
       { label: "Flowability", value: "High-fluidity pumpable & pourable grades" },
       { label: "Chemical Anchor", value: "Pure epoxy & vinylester injection cartridges" },
     ],
     applications: ["Baseplate Grouting", "Rebar Doweling", "Structural Anchors"],
-    searchAliases: ["Weber", "Saint-Gobain", "Mapei", "Grouting", "Anchoring", "Non-Shrink"],
+    searchAliases: ["Weber", "Saint-Gobain", "Grouting", "Anchoring", "Non-Shrink"],
   },
   {
     id: "mapei-industrial-flooring",
     modelCode: "MAP-FLOORING",
-    name: "Mapei Industrial Flooring Systems",
+    name: "MAPEI Industrial Flooring & Waterproofing",
     brandId: "mapei",
-    brandName: "Mapei",
-    category: "Chemicals",
+    brandName: "MAPEI",
+    category: "Construction Chemicals",
+    discipline: "Flooring & Waterproofing",
     summary:
-      "Heavy-duty epoxy, polyurethane-cement, and self-levelling warehouse resin flooring systems.",
+      "Heavy-duty epoxy/PU resin warehouse flooring and EN 14891 flexible 2K waterproofing membranes.",
     description:
-      "High mechanical and chemical resistance seamless flooring engineered for Al Quoz logistics hubs, car parks, cold stores, and industrial production halls.",
+      "Seamless warehouse epoxy flooring up to 75 N/mm² compressive strength alongside Mapelastic crack-bridging flexible membranes for Al Quoz logistics halls, pools, and podium roofs.",
     image: "/images/pdf/chem-flooring.jpg",
     stockStatus: "Project Order · Fast Dispatch",
     unitLabel: "kit",
     keySpecs: [
-      { label: "Chemistry", value: "Epoxy / PU" },
-      { label: "Compressive", value: "> 60 N/mm²" },
-      { label: "Finish", value: "Anti-Slip / Satin" },
+      { label: "Flooring", value: "Up to 75 N/mm²" },
+      { label: "Waterproof", value: "EN 14891" },
+      { label: "Resistance", value: "Oils & UV" },
     ],
     fullSpecs: [
-      { label: "Discipline", value: "Industrial Flooring" },
-      { label: "Resin Technology", value: "Solvent-free Epoxy & PU-Cement" },
-      { label: "Compressive Strength", value: "Up to 75 N/mm² (EN 13892-2)" },
-      { label: "Chemical Resistance", value: "Oils, fuels, mild acids & jet wash" },
+      { label: "Discipline", value: "Industrial Flooring & Waterproofing (MAPEI)" },
+      { label: "Resin Technology", value: "Solvent-free Epoxy & PU-Cement (Mapefloor)" },
+      { label: "Membrane Spec", value: "EN 14891 2K flexible polymer-modified cementitious" },
+      { label: "Chemical Resistance", value: "Oils, fuels, mild acids & submerged pools" },
     ],
-    applications: ["Warehouses", "Parking Decks", "Food Processing"],
-    searchAliases: ["Mapei", "Industrial Flooring", "Epoxy", "Mapefloor", "Screed"],
-  },
-  {
-    id: "mapei-waterproofing-systems",
-    modelCode: "MAP-WATERPROOF",
-    name: "Mapei Waterproofing Membranes",
-    brandId: "mapei",
-    brandName: "Mapei",
-    category: "Chemicals",
-    summary:
-      "Flexible 2K cementitious and liquid-applied waterproofing membranes for wet rooms, roofs, and pools.",
-    description:
-      "Crack-bridging flexible membranes and alkali-resistant sealing tapes protecting concrete substrates beneath raised pedestals, pools, and wet areas.",
-    image: "/images/pdf/chem-waterproofing.jpg",
-    stockStatus: "In Stock · Al Quoz WH-4",
-    unitLabel: "kit",
-    keySpecs: [
-      { label: "Standard", value: "EN 14891" },
-      { label: "Crack Bridge", value: "> 0.75 mm" },
-      { label: "Exposure", value: "UV & Submerged" },
+    variants: [
+      { code: "MAP-FLOOR-EP", label: "Mapefloor Epoxy System", detail: "Logistics & car park resin" },
+      { code: "MAP-ELASTIC-2K", label: "Mapelastic 2K Waterproof", detail: "Pools, roofs & wet areas" },
     ],
-    fullSpecs: [
-      { label: "Discipline", value: "Waterproofing Systems" },
-      { label: "Standard", value: "EN 14891 Liquid-Applied Watertight Products" },
-      { label: "Components", value: "2K flexible polymer-modified cementitious" },
-      { label: "Compatibility", value: "Direct over-tiling or Impertek pedestal support" },
-    ],
-    applications: ["Bathrooms & Wet Rooms", "Rooftop Podiums", "Water Tanks & Pools"],
-    searchAliases: ["Mapei", "Waterproofing", "Mapelastic", "Membrane", "Wet Area"],
+    applications: ["Warehouses", "Parking Decks", "Rooftop Podiums", "Pools"],
+    searchAliases: ["Mapei", "MAPEI", "Industrial Flooring", "Waterproofing", "Mapelastic", "Mapefloor", "Epoxy"],
   },
   {
     id: "weber-concrete-repair",
-    modelCode: "WEB-MAP-REPAIR",
-    name: "Saint-Gobain Weber & Mapei Concrete Repair",
+    modelCode: "WEB-REPAIR",
+    name: "Saint-Gobain Weber Structural Concrete Repair",
     brandId: "weber",
     brandName: "Saint-Gobain Weber",
-    category: "Chemicals",
+    category: "Construction Chemicals",
+    discipline: "Concrete Repair",
     summary:
       "Class R3/R4 polymer-modified structural repair mortars, bonding primers, and rebar protection.",
     description:
@@ -886,23 +919,26 @@ export const PRODUCTS: ProductItem[] = [
       { label: "Pack", value: "25 kg Bag" },
     ],
     fullSpecs: [
-      { label: "Discipline", value: "Concrete Repair (Weber / Mapei)" },
+      { label: "Discipline", value: "Concrete Repair (Saint-Gobain Weber)" },
       { label: "Standard", value: "EN 1504-3 Class R3 & Structural R4" },
       { label: "System Steps", value: "Zinc-rich rebar primer + fiber-reinforced mortar" },
       { label: "Durability", value: "Resists chloride & carbonation penetration" },
     ],
     applications: ["Structural Columns", "Spalled Concrete", "Marine Substructures"],
-    searchAliases: ["Weber", "Saint-Gobain", "Mapei", "Concrete Repair", "R4 Mortar", "EN 1504"],
+    searchAliases: ["Weber", "Saint-Gobain", "Concrete Repair", "R4 Mortar", "EN 1504"],
   },
 
-  // 6. SAFETY FOOTWEAR (Friction Safety)
+  // =========================================================================
+  // DIVISION 03: PPE DIVISION — SAFETY SHOES (Friction Safety)
+  // =========================================================================
   {
     id: "friction-art-002c",
     modelCode: "Art. 002-C",
-    name: "Friction Safety Art. 002-C Genuine Leather",
+    name: "Safety Shoes Art. 002-C Genuine Leather",
     brandId: "friction-safety",
-    brandName: "Friction Safety",
-    category: "Safety Footwear",
+    brandName: "Safety Shoes (Friction)",
+    category: "PPE / Safety Shoes",
+    discipline: "Safety Footwear",
     summary:
       "Buff Barton Black genuine leather safety shoe with 200J alloy steel toe cap, steel plate mid-sole & PU sole.",
     description:
@@ -934,15 +970,16 @@ export const PRODUCTS: ProductItem[] = [
       { code: "002C-46", label: "EU 46 / UK 12" },
     ],
     applications: ["Civil Contracting", "Warehouse & Logistics", "MEP Installation"],
-    searchAliases: ["Art. 002-C", "002-C", "Art. 000", "Art. 002", "Friction Safety", "EN ISO 20345"],
+    searchAliases: ["Art. 002-C", "002-C", "Art. 000", "Art. 002", "Friction Safety", "Safety Shoes", "EN ISO 20345"],
   },
   {
     id: "friction-art-035",
     modelCode: "Art. 035",
-    name: "Friction Safety Art. 035 Heavy-Duty Ankle Boot",
+    name: "Safety Shoes Art. 035 Heavy-Duty Ankle Boot",
     brandId: "friction-safety",
-    brandName: "Friction Safety",
-    category: "Safety Footwear",
+    brandName: "Safety Shoes (Friction)",
+    category: "PPE / Safety Shoes",
+    discipline: "Safety Footwear",
     summary:
       "Buff Barton Black ankle safety boot with Rockport 280GSM lining, 200J alloy toe cap, and steel mid-sole.",
     description:
@@ -974,15 +1011,16 @@ export const PRODUCTS: ProductItem[] = [
       { code: "035-46", label: "EU 46 / UK 12" },
     ],
     applications: ["Structural Concrete", "Stone & Masonry", "Heavy Plant"],
-    searchAliases: ["Art. 035", "035", "Art. 034", "Art. 022", "Friction Safety", "200 Joules"],
+    searchAliases: ["Art. 035", "035", "Art. 034", "Art. 022", "Friction Safety", "Safety Shoes", "200 Joules"],
   },
   {
     id: "friction-art-049-fkt",
     modelCode: "Art. 049 FKT",
-    name: "Friction Safety Art. 049 FKT Flyknit Safety Shoe",
+    name: "Safety Shoes Art. 049 FKT Flyknit Work Shoe",
     brandId: "friction-safety",
-    brandName: "Friction Safety",
-    category: "Safety Footwear",
+    brandName: "Safety Shoes (Friction)",
+    category: "PPE / Safety Shoes",
+    discipline: "Safety Footwear",
     summary:
       "Breathable Flyknit + Black Microfiber upper (Grey or Blue) with 200J alloy steel toe cap & steel mid-sole.",
     description:
@@ -1013,15 +1051,16 @@ export const PRODUCTS: ProductItem[] = [
       { code: "049FKT-BLUE-44", label: "Blue · EU 44 / UK 10" },
     ],
     applications: ["Interior Fit-Out", "Site Engineers", "Hot Climate Shifts"],
-    searchAliases: ["Art. 049 FKT", "049 FKT", "049FKT", "Flyknit", "Friction Safety"],
+    searchAliases: ["Art. 049 FKT", "049 FKT", "049FKT", "Flyknit", "Friction Safety", "Safety Shoes"],
   },
   {
     id: "friction-art-054-047",
     modelCode: "Art. 054 / 047",
-    name: "Friction Safety Art. 054 & 047 Crazy Horse Boots",
+    name: "Safety Shoes Art. 054 & 047 Crazy Horse Boots",
     brandId: "friction-safety",
-    brandName: "Friction Safety",
-    category: "Safety Footwear",
+    brandName: "Safety Shoes (Friction)",
+    category: "PPE / Safety Shoes",
+    discipline: "Safety Footwear",
     summary:
       "Buff Crazy Horse Brown high-ankle genuine leather boots with 200J steel toe, steel plate & anti-slip PU sole.",
     description:
@@ -1049,6 +1088,6 @@ export const PRODUCTS: ProductItem[] = [
       { code: "047-43", label: "Art. 047 · EU 43 / UK 9" },
     ],
     applications: ["Site Supervision", "Heavy Civil Works", "MEP & Rigging"],
-    searchAliases: ["Art. 054", "Art. 047", "Crazy Horse", "Rigger Boot", "Friction Safety"],
+    searchAliases: ["Art. 054", "Art. 047", "Crazy Horse", "Rigger Boot", "Friction Safety", "Safety Shoes"],
   },
 ];

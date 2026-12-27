@@ -2,38 +2,26 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import {
-  Layers,
-  ShieldCheck,
-  Wrench,
-  Scissors,
-  FlaskConical,
-  MoveUp,
-} from "lucide-react";
+import { ShieldCheck, Wrench, FlaskConical } from "lucide-react";
 
 interface ProductVisualProps {
   src: string;
   alt: string;
   category: string;
   modelCode: string;
+  fit?: "cover" | "contain";
   className?: string;
 }
 
 function CategoryGlyph({ category }: { category: string }) {
   switch (category) {
-    case "Tile Cutters":
-      return <Scissors className="h-6 w-6 text-[#F28C28]" strokeWidth={1.5} />;
-    case "Slab Handling":
-      return <MoveUp className="h-6 w-6 text-[#F28C28]" strokeWidth={1.5} />;
-    case "Pedestals":
-      return <Layers className="h-6 w-6 text-[#F28C28]" strokeWidth={1.5} />;
-    case "Tiling Tools":
+    case "Tools Division":
       return <Wrench className="h-6 w-6 text-[#F28C28]" strokeWidth={1.5} />;
-    case "Chemicals":
+    case "Construction Chemicals":
       return (
         <FlaskConical className="h-6 w-6 text-[#F28C28]" strokeWidth={1.5} />
       );
-    case "Safety Footwear":
+    case "PPE / Safety Shoes":
       return (
         <ShieldCheck className="h-6 w-6 text-[#F28C28]" strokeWidth={1.5} />
       );
@@ -47,6 +35,7 @@ export function ProductVisual({
   alt,
   category,
   modelCode,
+  fit = "contain",
   className = "",
 }: ProductVisualProps) {
   const [failed, setFailed] = useState(false);
@@ -72,9 +61,13 @@ export function ProductVisual({
       src={src}
       alt={alt}
       fill
-      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
       onError={() => setFailed(true)}
-      className={`object-cover ${className}`}
+      className={
+        fit === "contain"
+          ? `object-contain p-4 ${className}`
+          : `object-cover ${className}`
+      }
     />
   );
 }

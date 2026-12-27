@@ -70,6 +70,7 @@ export function ProductCatalog({
         product.name,
         product.brandName,
         product.category,
+        product.discipline,
         product.summary,
         product.description,
         ...product.searchAliases,
@@ -107,7 +108,7 @@ export function ProductCatalog({
   };
 
   return (
-    <section id="catalog" className="border-b border-[#E3E1DC] bg-[#F7F7F5]">
+    <section id="catalog" className="w-full overflow-x-hidden border-b border-[#E3E1DC] bg-[#F7F7F5]">
       {/* Asymmetric Header Band */}
       <div className="border-b border-[#E3E1DC]">
         <motion.div
@@ -115,9 +116,9 @@ export function ProductCatalog({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.75, ease: ARCHITECTURAL_EASE }}
-          className="mx-auto grid max-w-[1280px] gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-end lg:px-8 lg:py-16"
+          className="mx-auto grid w-full max-w-[1440px] gap-8 px-6 py-12 lg:grid-cols-12 lg:items-end lg:px-10 lg:py-16"
         >
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#5C5C60]">
               Specification Index · Dubai Trade Supply
             </p>
@@ -125,13 +126,17 @@ export function ProductCatalog({
               Trade Supply Catalog
             </h2>
             <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[#5C5C60] sm:text-base">
-              Filter by discipline or query exact model codes including{" "}
+              Filter by division or query exact codes including{" "}
               <span className="font-mono text-xs font-medium text-[#0C0C0D]">
                 125BPCL
               </span>
               ,{" "}
               <span className="font-mono text-xs font-medium text-[#0C0C0D]">
-                F1-131
+                LAT-254
+              </span>
+              ,{" "}
+              <span className="font-mono text-xs font-medium text-[#0C0C0D]">
+                Savito
               </span>
               ,{" "}
               <span className="font-mono text-xs font-medium text-[#0C0C0D]">
@@ -146,7 +151,7 @@ export function ProductCatalog({
           </div>
 
           {/* Tactile Search Input */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <label
               htmlFor="catalog-search-input"
               className="block font-mono text-[11px] font-medium text-[#5C5C60]"
@@ -195,9 +200,9 @@ export function ProductCatalog({
 
       {/* Underlined Category Filter Rail */}
       <div className="border-b border-[#E3E1DC] bg-white">
-        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-0 px-4 sm:px-6 lg:flex-row lg:items-center lg:gap-3 lg:px-8">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-0 px-6 lg:flex-row lg:items-center lg:gap-3 lg:px-10">
           <div
-            className="no-scrollbar -mx-4 flex flex-nowrap items-center gap-x-5 overflow-x-auto px-4 sm:-mx-6 sm:gap-x-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+            className="no-scrollbar flex w-full flex-nowrap items-center gap-x-5 overflow-x-auto sm:gap-x-6 lg:w-auto lg:flex-wrap lg:overflow-visible"
             role="tablist"
             aria-label="Filter catalog by product category"
           >
@@ -251,15 +256,15 @@ export function ProductCatalog({
         </div>
       </div>
 
-      {/* European Precision Product Grid */}
-      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+      {/* European Precision 4-Column Product Grid */}
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-10 lg:px-10 lg:py-12">
           {filteredProducts.length === 0 ? (
             <div className="rounded-[10px] border border-[#E3E1DC] bg-white px-6 py-20 text-center">
               <p className="font-heading text-lg font-bold text-[#0C0C0D]">
                 No matching catalog specifications
               </p>
               <p className="mt-2 font-mono text-xs text-[#5C5C60]">
-                Try 125BPCL, SL401, AG1200, or reset active filters.
+                Try 125BPCL, LAT-254, AG1200, or reset active filters.
               </p>
               <button
                 type="button"
@@ -274,7 +279,7 @@ export function ProductCatalog({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {filteredProducts.map((product, idx) => {
                 const selectedCode =
                   cardVariantSelection[product.id] ??
@@ -295,17 +300,17 @@ export function ProductCatalog({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: "some" }}
                     transition={{
-                      duration: 0.65,
-                      delay: (idx % 3) * 0.06,
+                      duration: 0.6,
+                      delay: (idx % 4) * 0.05,
                       ease: ARCHITECTURAL_EASE,
                     }}
-                    className="group flex flex-col overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white transition-[box-shadow,border-color] duration-300 hover:border-[#0C0C0D]/25 hover:shadow-[0_12px_32px_rgba(12,12,13,0.06)]"
+                    className="group flex h-full min-w-0 flex-col overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white transition-[box-shadow,border-color] duration-300 hover:border-[#0C0C0D]/25 hover:shadow-[0_12px_32px_rgba(12,12,13,0.06)]"
                   >
-                    {/* Clean Pure Studio Photo Frame */}
+                    {/* Crisp Contained Studio Photo Frame */}
                     <button
                       type="button"
                       onClick={() => setQuickViewProduct(product)}
-                      className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#E3E1DC] bg-white text-left cursor-pointer"
+                      className="relative aspect-[4/3] w-full shrink-0 overflow-hidden border-b border-[#E3E1DC] bg-[#F9F8F6] text-left cursor-pointer"
                       aria-label={`View specifications for ${product.name}`}
                     >
                       <ProductVisual
@@ -313,26 +318,27 @@ export function ProductCatalog({
                         alt={product.name}
                         category={product.category}
                         modelCode={product.modelCode}
+                        fit="contain"
                         className="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
                     </button>
 
-                    {/* Clean Specification Body & Tactile Actions */}
-                    <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
-                      <div>
-                        <div className="flex items-baseline justify-between gap-3">
+                    {/* Clean Specification Body & Aligned Bottom Actions */}
+                    <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+                      <div className="min-w-0">
+                        <div className="flex items-baseline justify-between gap-2">
                           <span
                             translate="no"
-                            className="font-mono text-xs font-medium text-[#0C0C0D] tabular-nums"
+                            className="shrink-0 font-mono text-xs font-medium text-[#0C0C0D] tabular-nums"
                           >
                             {selectedCode ?? product.modelCode}
                           </span>
-                          <span className="truncate text-[11px] font-medium text-[#5C5C60]">
+                          <span className="min-w-0 truncate text-[11px] font-medium text-[#5C5C60]">
                             {product.brandName}
                           </span>
                         </div>
 
-                        <h3 className="mt-2.5 text-base font-bold leading-snug tracking-[-0.02em] text-[#0C0C0D]">
+                        <h3 className="mt-2 text-sm font-bold leading-snug tracking-[-0.02em] text-[#0C0C0D] sm:text-[15px]">
                           <button
                             type="button"
                             onClick={() => setQuickViewProduct(product)}
@@ -347,7 +353,7 @@ export function ProductCatalog({
                         </p>
                       </div>
 
-                      <div className="mt-5 space-y-3">
+                      <div className="mt-auto space-y-3 pt-5">
                         {product.variants && product.variants.length > 0 && (
                           <div>
                             <label

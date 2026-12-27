@@ -34,15 +34,17 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title:
-    "Montolite Building Material Trading LLC | Precision Tools & Pedestals — Dubai, U.A.E.",
+    "Montolite Building Material Trading LLC | Tools, Construction Chemicals & Safety PPE — Dubai, U.A.E.",
   description:
-    "Authorized UAE distributor for Brevetti Montolit, Impertek, BIHUI, Mapei, Saint-Gobain Weber, and Friction Safety. Supplying UAE contractors from WH-4, Al Quoz Industrial Area 4, Dubai.",
+    "Authorized UAE distributor across three core divisions: Tools (Brevetti Montolit, BIHUI), Construction Chemicals (MAPEI, Laticrete, Savito, Saint-Gobain Weber), and PPE (Safety Shoes). Supplying contractors from WH-4, Al Quoz Industrial Area 4, Dubai.",
   keywords: [
     "Brevetti Montolit Dubai",
-    "Impertek Pedestals UAE",
     "BIHUI Tiling Tools Dubai",
-    "Mapei UAE",
+    "MAPEI UAE",
+    "Laticrete UAE",
+    "Savito UAE",
     "Saint-Gobain Weber Dubai",
+    "Safety Shoes Dubai",
     "Friction Safety Footwear Dubai",
     "Al Quoz Building Materials",
   ],
@@ -58,7 +60,7 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-screen bg-[#F7F7F5] text-[#0C0C0D] font-sans antialiased">
+      <body className="min-h-screen overflow-x-hidden bg-[#F7F7F5] text-[#0C0C0D] font-sans antialiased">
         <MotionProvider>
           <QuoteProvider>{children}</QuoteProvider>
         </MotionProvider>

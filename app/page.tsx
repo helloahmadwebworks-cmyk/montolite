@@ -7,7 +7,6 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { BrandTrustBar } from "@/components/BrandTrustBar";
 import { ProductCatalog } from "@/components/ProductCatalog";
-import { PedestalCalculator } from "@/components/PedestalCalculator";
 import { ProductComparison } from "@/components/ProductComparison";
 import { AboutMontolite } from "@/components/AboutMontolite";
 import { WarehouseContact } from "@/components/WarehouseContact";
@@ -26,10 +25,15 @@ export default function HomePage() {
     }
   };
 
+  const handleSelectDivision = (category: ProductCategory) => {
+    setSelectedBrand(null);
+    setActiveCategory(category);
+  };
+
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="flex-1">
+    <div className="flex min-h-screen w-full flex-col overflow-x-hidden">
+      <Header onSelectDivision={handleSelectDivision} />
+      <main className="w-full flex-1">
         <Hero
           selectedBrand={selectedBrand}
           onSelectBrand={handleSelectBrand}
@@ -44,7 +48,6 @@ export default function HomePage() {
           activeCategory={activeCategory}
           onSelectCategory={setActiveCategory}
         />
-        <PedestalCalculator />
         <ProductComparison />
         <AboutMontolite />
         <WarehouseContact />

@@ -143,13 +143,14 @@ function QuickViewContent({
       <div className="grid overflow-y-auto overscroll-contain md:grid-cols-12">
         {/* Left Studio Photo & Spec Sheet Action */}
         <div className="border-b border-[#E3E1DC] bg-[#F7F7F5] p-4 sm:p-6 md:col-span-5 md:border-r md:border-b-0">
-          <div className="overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white">
+          <div className="overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-[#F9F8F6]">
             <div className="relative aspect-[4/3] w-full">
               <ProductVisual
                 src={product.image}
                 alt={product.name}
                 category={product.category}
                 modelCode={product.modelCode}
+                fit="contain"
               />
             </div>
           </div>
