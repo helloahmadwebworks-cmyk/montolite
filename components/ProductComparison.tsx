@@ -185,31 +185,30 @@ export function ProductComparison() {
   };
 
   return (
-    <section id="compare" className="w-full overflow-x-hidden border-b border-[#E3E1DC] bg-[#F7F7F5]">
+    <section
+      id="compare"
+      className="w-full overflow-x-hidden border-b border-[#262629] bg-[#0C0C0D] text-white"
+    >
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.75, ease: ARCHITECTURAL_EASE }}
-        className="mx-auto w-full max-w-[1440px] px-6 py-16 lg:px-10 lg:py-20"
+        transition={{ duration: 0.7, ease: ARCHITECTURAL_EASE }}
+        className="w-full px-6 py-16 md:px-12 lg:px-16 lg:py-24"
       >
-        {/* Header & Underlined Series Toggle */}
+        {/* Header & Series Toggle */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="min-w-0">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#5C5C60]">
-              Brevetti Montolit · Technical Matrix
-            </p>
-            <h2 className="mt-3 text-balance text-3xl font-bold leading-[1.03] tracking-[-0.03em] text-[#0C0C0D] sm:text-5xl">
-              Side-by-Side Cutter Matrix
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              Compare Tile Cutters
             </h2>
-            <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[#5C5C60] sm:text-base">
-              Verify cutting capacity, frame dimensions, motor output, and blade
-              specs across electric and manual cutter series.
+            <p className="mt-1.5 text-sm text-[#A1A1A6]">
+              Side-by-side specifications for Brevetti Montolit machines.
             </p>
           </div>
 
           <div
-            className="grid grid-cols-1 divide-y divide-[#E3E1DC] rounded-[6px] border border-[#E3E1DC] bg-white sm:inline-flex sm:divide-y-0 sm:px-4"
+            className="grid grid-cols-1 divide-y divide-[#262629] rounded-[4px] border border-[#262629] bg-[#141416] sm:inline-flex sm:divide-y-0 sm:px-4"
             role="tablist"
             aria-label="Select cutter series to compare"
           >
@@ -220,8 +219,8 @@ export function ProductComparison() {
               onClick={() => setSeries("f1-brooklyn")}
               className={`relative px-4 py-3.5 text-left text-xs font-semibold transition-colors cursor-pointer sm:mr-6 sm:px-0 sm:text-sm ${
                 series === "f1-brooklyn"
-                  ? "text-[#0C0C0D]"
-                  : "text-[#5C5C60] hover:text-[#0C0C0D]"
+                  ? "text-white"
+                  : "text-[#A1A1A6] hover:text-white"
               }`}
             >
               <span>F1 Brooklyn Electric (101–181 cm)</span>
@@ -229,7 +228,7 @@ export function ProductComparison() {
                 <motion.span
                   layoutId="compare-tab-underline"
                   transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
-                  className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-t-full bg-[#F28C28]"
+                  className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#F28C28]"
                 />
               )}
             </button>
@@ -241,8 +240,8 @@ export function ProductComparison() {
               onClick={() => setSeries("masterpiuma")}
               className={`relative px-4 py-3.5 text-left text-xs font-semibold transition-colors cursor-pointer sm:px-0 sm:text-sm ${
                 series === "masterpiuma"
-                  ? "text-[#0C0C0D]"
-                  : "text-[#5C5C60] hover:text-[#0C0C0D]"
+                  ? "text-white"
+                  : "text-[#A1A1A6] hover:text-white"
               }`}
             >
               <span>MasterPiuma (63BPCL vs 125BPCL)</span>
@@ -250,7 +249,7 @@ export function ProductComparison() {
                 <motion.span
                   layoutId="compare-tab-underline"
                   transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
-                  className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-t-full bg-[#F28C28]"
+                  className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#F28C28]"
                 />
               )}
             </button>
@@ -258,18 +257,18 @@ export function ProductComparison() {
         </div>
 
         {/* Mobile Scroll Cue */}
-        <p className="mt-6 font-mono text-[10.5px] uppercase tracking-wider text-[#5C5C60] sm:hidden">
-          Swipe table horizontally to compare all models →
+        <p className="mt-5 text-xs text-[#A1A1A6] sm:hidden">
+          Swipe horizontally to view all models
         </p>
 
-        {/* Clean Framed Specification Table */}
-        <div className="mt-3 w-full max-w-full overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white sm:mt-8">
+        {/* Dark Hairline Specification Table */}
+        <div className="mt-3 w-full max-w-full overflow-hidden rounded-[4px] border border-[#262629] bg-[#141416] sm:mt-8">
           <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[580px] border-collapse text-left sm:min-w-[680px]">
               <thead>
-                <tr className="border-b border-[#E3E1DC] bg-[#F7F7F5]">
-                  <th className="sticky left-0 z-10 w-[132px] border-r border-[#E3E1DC] bg-[#F7F7F5] p-3.5 align-bottom sm:static sm:w-[220px] sm:border-r-0 sm:p-6">
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#5C5C60]">
+                <tr className="border-b border-[#262629] bg-[#0C0C0D]">
+                  <th className="sticky left-0 z-10 w-[132px] border-r border-[#262629] bg-[#0C0C0D] p-3.5 align-bottom sm:static sm:w-[220px] sm:border-r-0 sm:p-6">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#A1A1A6]">
                       PARAMETER
                     </span>
                   </th>
@@ -280,27 +279,27 @@ export function ProductComparison() {
                     const added = lastAddedKey === qKey;
 
                     return (
-                      <th key={col.key} className="border-l border-[#E3E1DC] p-3.5 sm:p-6">
+                      <th key={col.key} className="border-l border-[#262629] p-3.5 sm:p-6">
                         <div className="flex items-baseline justify-between gap-2">
                           <span
                             translate="no"
-                            className="font-mono text-xs font-medium text-[#0C0C0D]"
+                            className="font-mono text-xs font-medium text-[#F28C28]"
                           >
                             {col.modelCode}
                           </span>
-                          <span className="font-mono text-[10px] uppercase text-[#5C5C60]">
+                          <span className="font-mono text-[10px] uppercase text-[#A1A1A6]">
                             {col.badge}
                           </span>
                         </div>
-                        <p className="font-heading mt-2 text-base font-bold text-[#0C0C0D]">
+                        <p className="font-heading mt-2 text-sm font-bold text-white sm:text-base">
                           {col.title}
                         </p>
                         <button
                           type="button"
                           onClick={() => handleAddColumn(col)}
-                          className={`mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-[6px] px-4 py-2.5 font-mono text-xs font-medium transition-colors active:scale-[0.97] cursor-pointer ${
+                          className={`mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-[4px] px-4 py-2.5 font-mono text-xs font-medium transition-colors active:scale-[0.97] cursor-pointer ${
                             added
-                              ? "bg-[#0C0C0D] text-white"
+                              ? "border border-[#F28C28] bg-[#0C0C0D] text-white"
                               : "bg-[#F28C28] text-[#0C0C0D] hover:bg-[#D97716]"
                           }`}
                         >
@@ -325,11 +324,11 @@ export function ProductComparison() {
                 {specRows.map((row, idx) => (
                   <tr
                     key={row.key}
-                    className={idx % 2 === 0 ? "bg-white" : "bg-[#F7F7F5]/45"}
+                    className={idx % 2 === 0 ? "bg-[#141416]" : "bg-[#101012]"}
                   >
                     <th
-                      className={`sticky left-0 z-10 border-r border-b border-[#E3E1DC] px-3.5 py-3 text-xs font-semibold text-[#5C5C60] sm:static sm:border-r-0 sm:px-6 sm:py-4 ${
-                        idx % 2 === 0 ? "bg-white" : "bg-[#FAF9F6] sm:bg-transparent"
+                      className={`sticky left-0 z-10 border-r border-b border-[#262629] px-3.5 py-3 text-xs font-semibold text-[#A1A1A6] sm:static sm:border-r-0 sm:px-6 sm:py-4 ${
+                        idx % 2 === 0 ? "bg-[#141416]" : "bg-[#101012]"
                       }`}
                     >
                       {row.label}
@@ -337,7 +336,7 @@ export function ProductComparison() {
                     {columns.map((col) => (
                       <td
                         key={`${col.key}-${row.key}`}
-                        className="border-b border-l border-[#E3E1DC] px-3.5 py-3 font-mono text-xs font-medium text-[#0C0C0D] tabular-nums sm:px-6 sm:py-4"
+                        className="border-b border-l border-[#262629] px-3.5 py-3 font-mono text-xs font-medium text-white tabular-nums sm:px-6 sm:py-4"
                       >
                         {col.specs[row.key]}
                       </td>

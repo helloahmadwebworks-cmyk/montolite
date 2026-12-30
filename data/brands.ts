@@ -4,9 +4,10 @@ export type BrandId =
   | "brevetti-montolit"
   | "bihui"
   | "mapei"
+  | "saveto"
   | "laticrete"
-  | "savito"
   | "weber"
+  | "kerakoll"
   | "friction-safety";
 
 export interface PartnerBrand {
@@ -39,36 +40,39 @@ export const COMPANY_INFO = {
 } as const;
 
 export const PRIMARY_BRANDS: PartnerBrand[] = [
+  // Tools (2)
   {
     id: "brevetti-montolit",
     division: "tools",
-    divisionLabel: "Tools Division",
+    divisionLabel: "Tools",
     name: "Brevetti Montolit",
     shortName: "Brevetti Montolit",
     origin: "Italy · Since 1946",
     specialty: "Manual & Electric Tile Cutters, Slab Robotics & Diamond Blades",
     monogram: "BM",
     logoImage: "/images/pdf/logo-montolit.jpg",
-    featuredCategories: ["Tools Division"],
+    featuredCategories: ["Tools"],
   },
   {
     id: "bihui",
     division: "tools",
-    divisionLabel: "Tools Division",
+    divisionLabel: "Tools",
     name: "BIHUI",
     shortName: "BIHUI",
     origin: "Pro Tiling Tools",
     specialty: "Mixers, Variable Grinders, Leveling & Washboy Equipment",
     monogram: "BH",
     logoImage: "/images/pdf/logo-bihui.jpg",
-    featuredCategories: ["Tools Division"],
+    featuredCategories: ["Tools"],
   },
+
+  // Chemicals (5)
   {
     id: "mapei",
     division: "chemicals",
-    divisionLabel: "Construction Chemicals",
-    name: "MAPEI",
-    shortName: "MAPEI",
+    divisionLabel: "Chemicals",
+    name: "Mapei",
+    shortName: "Mapei",
     origin: "Adhesives & Grouts",
     specialty: "Adhesives, Grouts, Waterproofing & Industrial Flooring",
     monogram: "MP",
@@ -76,9 +80,20 @@ export const PRIMARY_BRANDS: PartnerBrand[] = [
     featuredCategories: ["Construction Chemicals"],
   },
   {
+    id: "saveto",
+    division: "chemicals",
+    divisionLabel: "Chemicals",
+    name: "Saveto",
+    shortName: "Saveto",
+    origin: "Mortars & Finishes",
+    specialty: "Premixed Tile Adhesives, Plasters, Renders & Wall Grouts",
+    monogram: "SV",
+    featuredCategories: ["Construction Chemicals"],
+  },
+  {
     id: "laticrete",
     division: "chemicals",
-    divisionLabel: "Construction Chemicals",
+    divisionLabel: "Chemicals",
     name: "Laticrete",
     shortName: "Laticrete",
     origin: "Stone & Epoxies",
@@ -87,20 +102,9 @@ export const PRIMARY_BRANDS: PartnerBrand[] = [
     featuredCategories: ["Construction Chemicals"],
   },
   {
-    id: "savito",
-    division: "chemicals",
-    divisionLabel: "Construction Chemicals",
-    name: "Savito",
-    shortName: "Savito",
-    origin: "Mortars & Finishes",
-    specialty: "Premixed Tile Adhesives, Plasters, Renders & Wall Grouts",
-    monogram: "SV",
-    featuredCategories: ["Construction Chemicals"],
-  },
-  {
     id: "weber",
     division: "chemicals",
-    divisionLabel: "Construction Chemicals",
+    divisionLabel: "Chemicals",
     name: "Saint-Gobain Weber",
     shortName: "Weber",
     origin: "Saint-Gobain",
@@ -109,16 +113,29 @@ export const PRIMARY_BRANDS: PartnerBrand[] = [
     featuredCategories: ["Construction Chemicals"],
   },
   {
+    id: "kerakoll",
+    division: "chemicals",
+    divisionLabel: "Chemicals",
+    name: "Kerakoll",
+    shortName: "Kerakoll",
+    origin: "Italy · GreenBuilding",
+    specialty: "H40 Gel Adhesives, Fugabella Color Grouts & Waterproofing",
+    monogram: "KK",
+    featuredCategories: ["Construction Chemicals"],
+  },
+
+  // PPE (1)
+  {
     id: "friction-safety",
     division: "ppe",
-    divisionLabel: "PPE Division",
-    name: "Safety Shoes",
-    shortName: "Safety Shoes",
-    origin: "EN ISO 20345:2022",
-    specialty: "200J Alloy Steel Toe Leather & Flyknit Work Footwear",
+    divisionLabel: "PPE",
+    name: "Friction Safety",
+    shortName: "Friction Safety",
+    origin: "Footwear · Gloves · Eyewear",
+    specialty: "EN ISO 20345 Safety Footwear, Work Gloves & Protective Eyewear",
     monogram: "FS",
     logoImage: "/images/pdf/logo-friction.jpg",
-    featuredCategories: ["PPE / Safety Shoes"],
+    featuredCategories: ["PPE"],
   },
 ];
 

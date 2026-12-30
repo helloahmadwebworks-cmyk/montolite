@@ -15,13 +15,13 @@ interface ProductVisualProps {
 
 function CategoryGlyph({ category }: { category: string }) {
   switch (category) {
-    case "Tools Division":
+    case "Tools":
       return <Wrench className="h-6 w-6 text-[#F28C28]" strokeWidth={1.5} />;
     case "Construction Chemicals":
       return (
         <FlaskConical className="h-6 w-6 text-[#F28C28]" strokeWidth={1.5} />
       );
-    case "PPE / Safety Shoes":
+    case "PPE":
       return (
         <ShieldCheck className="h-6 w-6 text-[#F28C28]" strokeWidth={1.5} />
       );

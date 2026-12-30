@@ -12,14 +12,17 @@ import { ARCHITECTURAL_EASE } from "@/lib/motion";
 interface ProductQuickViewModalProps {
   product: ProductItem | null;
   onClose: () => void;
+  onRequestTds?: (product: ProductItem) => void;
 }
 
 function QuickViewContent({
   product,
   onClose,
+  onRequestTds,
 }: {
   product: ProductItem;
   onClose: () => void;
+  onRequestTds?: (product: ProductItem) => void;
 }) {
   const { addItem, openDrawer } = useQuote();
   const [selectedVariantCode, setSelectedVariantCode] = useState<string>(
@@ -193,6 +196,16 @@ function QuickViewContent({
             )}
           </button>
 
+          {onRequestTds && (
+            <button
+              type="button"
+              onClick={() => onRequestTds(product)}
+              className="mt-2.5 inline-flex w-full items-center justify-center rounded-[6px] border border-transparent bg-[#EFECE6] px-4 py-2.5 font-mono text-[11px] font-medium text-[#0C0C0D] transition-colors hover:border-[#0C0C0D]/25 cursor-pointer"
+            >
+              Request Official TDS / SDS
+            </button>
+          )}
+
           <AnimatePresence>
             {downloadedFeedback && (
               <motion.div
@@ -217,7 +230,7 @@ function QuickViewContent({
         <div className="p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 md:col-span-7">
           <h2
             id="quick-view-title"
-            className="text-xl font-bold tracking-[-0.03em] text-[#0C0C0D] sm:text-2xl"
+            className="font-heading text-xl font-bold tracking-[-0.025em] text-[#0C0C0D] sm:text-2xl"
           >
             {product.name}
           </h2>
@@ -353,6 +366,7 @@ function QuickViewContent({
 export function ProductQuickViewModal({
   product,
   onClose,
+  onRequestTds,
 }: ProductQuickViewModalProps) {
   useEffect(() => {
     if (!product) return;
@@ -386,6 +400,7 @@ export function ProductQuickViewModal({
             key={product.id}
             product={product}
             onClose={onClose}
+            onRequestTds={onRequestTds}
           />
         </div>
       )}

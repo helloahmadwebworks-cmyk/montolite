@@ -8,45 +8,37 @@ import { ARCHITECTURAL_EASE } from "@/lib/motion";
 
 export function WarehouseContact() {
   return (
-    <section id="contact" className="w-full overflow-x-hidden border-b border-[#E3E1DC] bg-[#F7F7F5]">
+    <section id="contact" className="w-full overflow-x-hidden border-b border-[#E3E1DC] bg-white">
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.75, ease: ARCHITECTURAL_EASE }}
-        className="mx-auto w-full max-w-[1440px] px-6 py-16 lg:px-10 lg:py-20"
+        transition={{ duration: 0.65, ease: ARCHITECTURAL_EASE }}
+        className="w-full px-6 py-16 md:px-12 lg:px-16 lg:py-24"
       >
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Hairline Warehouse Contact Ledger (5 cols) */}
           <div className="flex min-w-0 flex-col justify-between lg:col-span-5">
             <div>
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#5C5C60]">
-                AL QUOZ WAREHOUSE &amp; TRADE COUNTER
-              </p>
-              <h2 className="mt-3 text-balance text-3xl font-bold leading-[1.03] tracking-[-0.03em] text-[#0C0C0D] sm:text-4xl">
-                Warehouse Pickup &amp; UAE Site Dispatch
+              <h2 className="text-2xl font-bold text-[#0C0C0D] sm:text-3xl">
+                Contact &amp; Warehouse
               </h2>
-              <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-[#5C5C60] sm:text-base">
-                Heavy-truck pallet loading and counter pickup operate Monday
-                through Saturday for contractors across Dubai, Abu Dhabi,
-                Sharjah, and the Northern Emirates.
+              <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-[#5C5C60]">
+                Pickup and dispatch operate Monday to Saturday from Al Quoz
+                Industrial Area 4, Dubai.
               </p>
             </div>
 
             {/* Warm Hairline Contact Ledger */}
             <dl className="mt-10 divide-y divide-[#E3E1DC] border-y border-[#E3E1DC]">
               <div className="py-4">
-                <dt className="font-mono text-[11px] text-[#5C5C60]">
-                  WAREHOUSE ADDRESS
-                </dt>
+                <dt className="text-xs text-[#5C5C60]">Address</dt>
                 <dd className="mt-1 text-sm font-semibold text-[#0C0C0D]">
                   {COMPANY_INFO.location}
                 </dd>
               </div>
               <div className="py-4">
-                <dt className="font-mono text-[11px] text-[#5C5C60]">
-                  PHONE / WHATSAPP SALES DESK
-                </dt>
+                <dt className="text-xs text-[#5C5C60]">Phone / WhatsApp</dt>
                 <dd className="mt-1">
                   <a
                     href={COMPANY_INFO.phoneHref}
@@ -57,9 +49,7 @@ export function WarehouseContact() {
                 </dd>
               </div>
               <div className="py-4">
-                <dt className="font-mono text-[11px] text-[#5C5C60]">
-                  TECHNICAL QUOTATIONS EMAIL
-                </dt>
+                <dt className="text-xs text-[#5C5C60]">Email</dt>
                 <dd className="mt-1">
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
@@ -71,17 +61,13 @@ export function WarehouseContact() {
               </div>
               <div className="flex items-baseline justify-between gap-4 py-4">
                 <div>
-                  <dt className="font-mono text-[11px] text-[#5C5C60]">
-                    COUNTER HOURS
-                  </dt>
+                  <dt className="text-xs text-[#5C5C60]">Hours</dt>
                   <dd className="mt-1 font-mono text-xs font-medium text-[#0C0C0D]">
                     {COMPANY_INFO.tradeHours}
                   </dd>
                 </div>
                 <div className="text-right">
-                  <dt className="font-mono text-[11px] text-[#5C5C60]">
-                    COORDINATES
-                  </dt>
+                  <dt className="text-xs text-[#5C5C60]">Coordinates</dt>
                   <dd className="mt-1 font-mono text-xs font-medium text-[#0C0C0D] tabular-nums">
                     {COMPANY_INFO.coordinates}
                   </dd>
@@ -92,7 +78,7 @@ export function WarehouseContact() {
 
           {/* Right Framed Schematic Map Card (7 cols) */}
           <div className="min-w-0 lg:col-span-7">
-            <div className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[#E3E1DC] bg-white">
+            <div className="flex h-full flex-col overflow-hidden rounded-[4px] border border-[#E3E1DC] bg-[#F7F7F5]">
               <div className="flex items-center justify-between border-b border-[#262629] bg-[#0C0C0D] px-4 py-3.5 text-white sm:px-6 sm:py-4">
                 <div>
                   <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#F28C28]">

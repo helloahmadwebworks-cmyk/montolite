@@ -2,15 +2,15 @@ import type { BrandId } from "./brands";
 
 export type ProductCategory =
   | "All"
-  | "Tools Division"
+  | "Tools"
   | "Construction Chemicals"
-  | "PPE / Safety Shoes";
+  | "PPE";
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   "All",
-  "Tools Division",
+  "Tools",
   "Construction Chemicals",
-  "PPE / Safety Shoes",
+  "PPE",
 ];
 
 export interface ProductSpec {
@@ -54,7 +54,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "MasterPiuma 63BPCL Manual Tile Cutter",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Tile Cutters",
     summary:
       "100% Made in Italy manual tile cutter for 0–22 mm ceramic, porcelain, glass tile, and glass mosaic.",
@@ -91,7 +91,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "MasterPiuma 125BPCL Large-Format Tile Cutter",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Tile Cutters",
     summary:
       "Heavy-duty 125 cm manual cutter with dual folding support arms for 0–22 mm porcelain and glass slabs.",
@@ -128,7 +128,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Power 5 'All in One' & ATLAS Support",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Tile Cutters",
     summary:
       "Patented Power 5 manual slab cutting architecture paired with ATLAS double-adjustment elastic supports.",
@@ -162,7 +162,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "F1 Brooklyn Electric Wet Tile Cutter",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Electric Saws",
     summary:
       "2.2 kW / 3hp galvanized steel bridge saw with 250 mm diamond blade in four lengths (101–181 cm).",
@@ -213,7 +213,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Flash Line FL3 & Table-One Slab System",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Slab Cutters",
     summary:
       "Manual slab cutter up to 340 cm designed with Polytechnic University of Milan, with 3WD titanium wheels.",
@@ -248,7 +248,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "DNA / Xamuray / JollyMont / TC-HD Discs",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Diamond Blades",
     summary:
       "Italian sintered diamond blades (DNA, Xamuray, CPJ250 JollyMont 45°, TC-HD) & Titanium Gold core bits.",
@@ -285,7 +285,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Superlift Telescopic Slab Frame",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Slab Handling",
     summary:
       "Telescopic galvanized steel frame with 4+ repositionable vacuum suction cups preventing slab flex.",
@@ -315,7 +315,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "GOAL EVO 260kg Multi-Purpose Slab Cart",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Slab Handling",
     summary:
       "260 kg max-load slab cart featuring Position 1 Handling & Position 2 Back-Buttering Adhesive tilt.",
@@ -345,7 +345,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Gecone e-Power & GECO Electronic Vacuum Cups",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Slab Handling",
     summary:
       "Electronic vacuum lifters (8–16 hr runtime, up to 200 kg load) with digital readout & special no-stamp red rubber.",
@@ -380,7 +380,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Battilone 20V Brushless Slab Vibration Compactor",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Slab Handling",
     summary:
       "20V brushless 5-speed vibration compactor with Ø 160 mm no-stamp red rubber pad for void-free slab bedding.",
@@ -410,7 +410,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "GECO-Robot Electric Slab & Glass Lifting Robot",
     brandId: "brevetti-montolit",
     brandName: "Brevetti Montolit / GECO",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Slab Robotics",
     summary:
       "3.25 m vertical lifting robot with 190 kg capacity, 6 × Ø 250 mm vacuum cups, and 770 kg chassis.",
@@ -443,7 +443,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI Tile Leveling & Spin Level System",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Tiling Tools",
     summary:
       "Spin Level Base (18mm / 35mm), Reusable Leveling System (1.5–6mm joint), and Horseshoe Shims (1–3mm).",
@@ -479,7 +479,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI 19L Grout Cleaning Bucket & Floats",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Tiling Tools",
     summary:
       "19L mobile washboy bucket with triple wringer rollers, wheels, heavy-duty grid, and Switchable Sponge Floats.",
@@ -509,7 +509,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI Notched & Switchable Trowel System",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Tiling Tools",
     summary:
       "0.7–0.8 mm stainless steel notched trowels (PTSB, PTSM 480mm, 8-Pc Switchable Set) with 6–20 mm notches.",
@@ -543,7 +543,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI MMB1800 Electric Handheld Mixer",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Mixers",
     summary:
       "1800W twin-handle mixer (230V/50Hz, 250–800 RPM) with 140 × 600 mm M14 paddle for 22 Gal batches.",
@@ -574,7 +574,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI B-MAX 120 Portable Mortar Mixer",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Mixers",
     summary:
       "120L drum capacity / 100L working mix capacity with removable paddles and lid socket opener.",
@@ -608,7 +608,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "BIHUI AG1200 Variable Angle Grinder",
     brandId: "bihui",
     brandName: "BIHUI",
-    category: "Tools Division",
+    category: "Tools",
     discipline: "Grinders",
     summary:
       "1200W constant-speed soft-start grinder with 6 variable gears (3,000–11,000 RPM) and 3M cord.",
@@ -637,9 +637,41 @@ export const PRODUCTS: ProductItem[] = [
     applications: ["Dry Mitering", "Bullnose Polishing", "Floor Surface Prep"],
     searchAliases: ["AG1200", "AGMN100", "1200W", "Angle Grinder", "Concrete Floor Grinder", "3000-11000"],
   },
+  {
+    id: "bihui-lffb-work-stand",
+    modelCode: "LFFB-2.0",
+    name: "BIHUI Folding Work Stand Table 2.0",
+    brandId: "bihui",
+    brandName: "BIHUI",
+    category: "Tools",
+    discipline: "Slab Work Tables",
+    summary:
+      "Heavy-duty collapsible aluminum frame work bench for large-format porcelain slabs with 40 mm height adjustment & double casters.",
+    description:
+      "Fast, flexible portable slab support table from BIHUI. Unfolds in seconds to create a rigid cutting and fabricating workstation for jumbo porcelain tiles, featuring 40 mm micro-leveling feet, locking double casters, and a carry bag.",
+    image: "/images/hero-slider/lffb-poster.webp",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "unit",
+    keySpecs: [
+      { label: "Frame", value: "Collapsible Steel / Alu" },
+      { label: "Leveling", value: "40 mm Height Adj." },
+      { label: "Mobility", value: "Locking Double Casters" },
+    ],
+    fullSpecs: [
+      { label: "Model Code", value: "LFFB (Folding Work Stand Table 2.0)" },
+      { label: "Height Adjustment", value: "40 mm independent floor leveling" },
+      { label: "Setup Time", value: "Folds flat & unfolds in seconds" },
+      { label: "Included Kit", value: "Double swivel casters + heavy-duty carry bag" },
+    ],
+    variants: [
+      { code: "LFFB-2.0", label: "Work Stand Table 2.0 (Standard)", detail: "40 mm adj. · Double casters" },
+    ],
+    applications: ["Large-Format Slab Cutting", "45° Mitering", "Site Prefabrication"],
+    searchAliases: ["LFFB", "Work Stand", "Folding Table", "Slab Table", "BIHUI Bench"],
+  },
 
   // =========================================================================
-  // DIVISION 02: CONSTRUCTION CHEMICALS (MAPEI, Laticrete, Savito, Weber)
+  // DIVISION 02: CONSTRUCTION CHEMICALS (Mapei, Saveto, Laticrete, Weber, Kerakoll)
   // =========================================================================
   {
     id: "mapei-adhesives-grouts",
@@ -740,11 +772,11 @@ export const PRODUCTS: ProductItem[] = [
     searchAliases: ["Laticrete", "Hydro Ban", "SpectraLOCK", "Waterproofing", "Epoxy Grout"],
   },
   {
-    id: "savito-adhesives-mortars",
+    id: "saveto-adhesives-mortars",
     modelCode: "SAV-PLASTER-ADH",
-    name: "Savito Premixed Tile Adhesives, Plasters & Mortars",
-    brandId: "savito",
-    brandName: "Savito",
+    name: "Saveto Premixed Tile Adhesives, Plasters & Mortars",
+    brandId: "saveto",
+    brandName: "Saveto",
     category: "Construction Chemicals",
     discipline: "Mortars & Plasters",
     summary:
@@ -760,26 +792,26 @@ export const PRODUCTS: ProductItem[] = [
       { label: "Pack", value: "25 kg / 50 kg" },
     ],
     fullSpecs: [
-      { label: "Discipline", value: "Mortars, Renders & Tile Adhesives (Savito)" },
+      { label: "Discipline", value: "Mortars, Renders & Tile Adhesives (Saveto)" },
       { label: "Tile Adhesives", value: "Normal & Flexible C1 / C2 polymer-modified grades" },
       { label: "Plasters & Renders", value: "Internal/external machine-sprayable cement plaster" },
       { label: "Blockwork & Skim", value: "Premixed masonry mortar & smooth finishing coat" },
       { label: "Climate Spec", value: "High water retention for UAE ambient temperatures" },
     ],
     variants: [
-      { code: "SAV-ADH-C2", label: "Savito Flex Tile Adhesive", detail: "25 kg polymer-modified" },
-      { code: "SAV-PLASTER-50", label: "Savito Premix Plaster", detail: "50 kg wall render / spray" },
-      { code: "SAV-SKIM-25", label: "Savito Smooth Finish Coat", detail: "25 kg internal/external skim" },
+      { code: "SAV-ADH-C2", label: "Saveto Flex Tile Adhesive", detail: "25 kg polymer-modified" },
+      { code: "SAV-PLASTER-50", label: "Saveto Premix Plaster", detail: "50 kg wall render / spray" },
+      { code: "SAV-SKIM-25", label: "Saveto Smooth Finish Coat", detail: "25 kg internal/external skim" },
     ],
     applications: ["Blockwork & Rendering", "Ceramic & Porcelain Fixing", "Residential & Tower Shells"],
-    searchAliases: ["Savito", "Mortars", "Plaster", "Render", "Tile Adhesive", "Skim Coat"],
+    searchAliases: ["Saveto", "Savito", "Mortars", "Plaster", "Render", "Tile Adhesive", "Skim Coat"],
   },
   {
-    id: "savito-grouts-waterproofing",
+    id: "saveto-grouts-waterproofing",
     modelCode: "SAV-GROUT-WP",
-    name: "Savito Tile Grouts & Cementitious Waterproofing",
-    brandId: "savito",
-    brandName: "Savito",
+    name: "Saveto Tile Grouts & Cementitious Waterproofing",
+    brandId: "saveto",
+    brandName: "Saveto",
     category: "Construction Chemicals",
     discipline: "Waterproofing & Grouts",
     summary:
@@ -795,17 +827,85 @@ export const PRODUCTS: ProductItem[] = [
       { label: "Pack", value: "5 kg / 20 kg" },
     ],
     fullSpecs: [
-      { label: "Discipline", value: "Tile Grouts & Waterproofing (Savito)" },
+      { label: "Discipline", value: "Tile Grouts & Waterproofing (Saveto)" },
       { label: "Tile Grout", value: "Polymer-enhanced water-repellent colored cementitious grout" },
       { label: "Waterproofing", value: "Two-component flexible acrylic-cementitious slurry" },
       { label: "Compliance", value: "Non-toxic potable tank & bathroom wet-area compatible" },
     ],
     variants: [
-      { code: "SAV-GROUT-5KG", label: "Savito Tile Grout (5kg)", detail: "Narrow & wide joint colors" },
-      { code: "SAV-WP-2K", label: "Savito 2K Waterproofing Kit", detail: "Bathrooms, tanks & roofs" },
+      { code: "SAV-GROUT-5KG", label: "Saveto Tile Grout (5kg)", detail: "Narrow & wide joint colors" },
+      { code: "SAV-WP-2K", label: "Saveto 2K Waterproofing Kit", detail: "Bathrooms, tanks & roofs" },
     ],
     applications: ["Bathrooms & Wet Areas", "Balconies", "Masonry Waterproofing"],
-    searchAliases: ["Savito", "Grout", "Waterproofing", "Slurry", "Joint Filler"],
+    searchAliases: ["Saveto", "Savito", "Grout", "Waterproofing", "Slurry", "Joint Filler"],
+  },
+  {
+    id: "kerakoll-h40-gel-adhesives",
+    modelCode: "KK-H40-GEL",
+    name: "Kerakoll H40 No Limits Structural Gel Adhesives",
+    brandId: "kerakoll",
+    brandName: "Kerakoll",
+    category: "Construction Chemicals",
+    discipline: "Adhesives & Grouts",
+    summary:
+      "Italian multi-purpose structural gel adhesive (EN 12004 C2TE S1/S2) for large-format porcelain slabs & natural stone.",
+    description:
+      "Engineered for high-stress commercial floors, facades, and large-format porcelain slabs. Non-slump thixotropic gel texture keeps heavy tiles aligned while adapting to thermal and structural movement in UAE climates.",
+    image: "/images/pdf/chem-adhesives.jpg",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "bag",
+    keySpecs: [
+      { label: "Rating", value: "C2TE S1 / S2" },
+      { label: "Texture", value: "Zero-Slump Gel" },
+      { label: "Pack", value: "25 kg Bag" },
+    ],
+    fullSpecs: [
+      { label: "Discipline", value: "Gel Tile Adhesives (Kerakoll — Italy)" },
+      { label: "Standard", value: "EN 12004 C2TE S1 (H40 No Limits) / S2 (H40 Extreme)" },
+      { label: "Slab Suitability", value: "Large-format porcelain, marble, granite & glass mosaic" },
+      { label: "Eco Certification", value: "Low-VOC GreenBuilding rated formulation" },
+    ],
+    variants: [
+      { code: "KK-H40-NL-W", label: "H40 No Limits White (25kg)", detail: "C2TE S1 deformable gel" },
+      { code: "KK-H40-NL-G", label: "H40 No Limits Grey (25kg)", detail: "C2TE S1 deformable gel" },
+      { code: "KK-BIOFLEX-25", label: "Kerakoll Bioflex S1 (25kg)", detail: "High-flexibility mineral adhesive" },
+    ],
+    applications: ["Large-Format Porcelain", "Commercial Facades", "Natural Stone & Marble"],
+    searchAliases: ["Kerakoll", "H40", "H40 No Limits", "Bioflex", "Gel Adhesive", "C2TE S1", "Italy"],
+  },
+  {
+    id: "kerakoll-fugabella-waterproofing",
+    modelCode: "KK-FUGA-WP",
+    name: "Kerakoll Fugabella Color Grouts & Aquastop Membrane",
+    brandId: "kerakoll",
+    brandName: "Kerakoll",
+    category: "Construction Chemicals",
+    discipline: "Waterproofing & Grouts",
+    summary:
+      "Resin-cement decorative grouts (0–20 mm joints) paired with Aquastop Nanoflex breathable waterproofing membranes.",
+    description:
+      "Architectural finishing system delivering uniform water-repellent joint colors without efflorescence alongside crack-bridging flexible waterproofing under ceramic, porcelain, and stone installations.",
+    image: "/images/pdf/chem-waterproofing.jpg",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "bag / kit",
+    keySpecs: [
+      { label: "Joint Range", value: "0–20 mm" },
+      { label: "Grout Type", value: "Resin-Cement" },
+      { label: "Membrane", value: "Aquastop Nanoflex" },
+    ],
+    fullSpecs: [
+      { label: "Discipline", value: "Decorative Grouts & Waterproofing (Kerakoll)" },
+      { label: "Grout Series", value: "Fugabella Color — high hardness & low water absorption" },
+      { label: "Waterproofing", value: "Aquastop Nanoflex anti-fracture breathable membrane" },
+      { label: "Wet Areas", value: "Suitable for pools, spas, wet rooms & exterior terraces" },
+    ],
+    variants: [
+      { code: "KK-FUGABELLA-3KG", label: "Fugabella Color (3kg)", detail: "0–20 mm resin-cement grout" },
+      { code: "KK-FUGABELLA-20KG", label: "Fugabella Color (20kg)", detail: "Project pack, uniform shade" },
+      { code: "KK-AQUASTOP-NF", label: "Aquastop Nanoflex (20kg)", detail: "Anti-fracture waterproof membrane" },
+    ],
+    applications: ["Luxury Bathrooms", "Swimming Pools & Spas", "Exterior Terraces"],
+    searchAliases: ["Kerakoll", "Fugabella", "Fugabella Color", "Aquastop", "Nanoflex", "Grout", "Waterproofing"],
   },
   {
     id: "weber-joint-sealants",
@@ -929,7 +1029,7 @@ export const PRODUCTS: ProductItem[] = [
   },
 
   // =========================================================================
-  // DIVISION 03: PPE DIVISION — SAFETY SHOES (Friction Safety)
+  // DIVISION 03: PPE — SAFETY FOOTWEAR, GLOVES & EYEWEAR
   // =========================================================================
   {
     id: "friction-art-002c",
@@ -937,7 +1037,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Safety Shoes Art. 002-C Genuine Leather",
     brandId: "friction-safety",
     brandName: "Safety Shoes (Friction)",
-    category: "PPE / Safety Shoes",
+    category: "PPE",
     discipline: "Safety Footwear",
     summary:
       "Buff Barton Black genuine leather safety shoe with 200J alloy steel toe cap, steel plate mid-sole & PU sole.",
@@ -978,7 +1078,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Safety Shoes Art. 035 Heavy-Duty Ankle Boot",
     brandId: "friction-safety",
     brandName: "Safety Shoes (Friction)",
-    category: "PPE / Safety Shoes",
+    category: "PPE",
     discipline: "Safety Footwear",
     summary:
       "Buff Barton Black ankle safety boot with Rockport 280GSM lining, 200J alloy toe cap, and steel mid-sole.",
@@ -1019,7 +1119,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Safety Shoes Art. 049 FKT Flyknit Work Shoe",
     brandId: "friction-safety",
     brandName: "Safety Shoes (Friction)",
-    category: "PPE / Safety Shoes",
+    category: "PPE",
     discipline: "Safety Footwear",
     summary:
       "Breathable Flyknit + Black Microfiber upper (Grey or Blue) with 200J alloy steel toe cap & steel mid-sole.",
@@ -1059,7 +1159,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Safety Shoes Art. 054 & 047 Crazy Horse Boots",
     brandId: "friction-safety",
     brandName: "Safety Shoes (Friction)",
-    category: "PPE / Safety Shoes",
+    category: "PPE",
     discipline: "Safety Footwear",
     summary:
       "Buff Crazy Horse Brown high-ankle genuine leather boots with 200J steel toe, steel plate & anti-slip PU sole.",
@@ -1089,5 +1189,138 @@ export const PRODUCTS: ProductItem[] = [
     ],
     applications: ["Site Supervision", "Heavy Civil Works", "MEP & Rigging"],
     searchAliases: ["Art. 054", "Art. 047", "Crazy Horse", "Rigger Boot", "Friction Safety", "Safety Shoes"],
+  },
+  {
+    id: "ppe-cut-gloves",
+    modelCode: "GLV-CUT5",
+    name: "Cut-Resistant Grip Work Gloves",
+    brandId: "friction-safety",
+    brandName: "Montolite PPE",
+    category: "PPE",
+    discipline: "Safety Gloves",
+    summary:
+      "EN 388 Cut Level D / A5 HPPE knitted liner with micro-foam nitrile grip for sharp porcelain slabs and stone handling.",
+    description:
+      "Engineered for installers and fabricators carrying cut porcelain edges, diamond tooling, and steel frames. Breathable seamless HPPE shell resists abrasions and lacerations while keeping tactile dexterity intact.",
+    image: "/images/ppe-gloves.jpg",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "pair",
+    keySpecs: [
+      { label: "Standard", value: "EN 388:2016 4X42D" },
+      { label: "Coating", value: "Micro-Foam Nitrile" },
+      { label: "Sizes", value: "M / L / XL / XXL" },
+    ],
+    fullSpecs: [
+      { label: "Model Code", value: "GLV-CUT5" },
+      { label: "Protection Rating", value: "EN 388 Cut Level D / ANSI A5" },
+      { label: "Palm Grip", value: "Sandy Micro-Foam Nitrile (Wet & Dry Grip)" },
+      { label: "Pack Sizes", value: "Pairs or 12-Pair Contractor Bundles" },
+    ],
+    variants: [
+      { code: "GLV-CUT5-M", label: "Size 8 / M" },
+      { code: "GLV-CUT5-L", label: "Size 9 / L" },
+      { code: "GLV-CUT5-XL", label: "Size 10 / XL" },
+      { code: "GLV-CUT5-XXL", label: "Size 11 / XXL" },
+    ],
+    applications: ["Porcelain Slab Handling", "Diamond Tool Changing", "Metal Framing"],
+    searchAliases: ["Gloves", "Cut Resistant", "Safety Gloves", "PPE", "Work Gloves", "EN 388"],
+  },
+  {
+    id: "ppe-chemical-gloves",
+    modelCode: "GLV-CR374",
+    name: "Chemical & Epoxy Nitrile Gloves",
+    brandId: "friction-safety",
+    brandName: "Montolite PPE",
+    category: "PPE",
+    discipline: "Safety Gloves",
+    summary:
+      "EN ISO 374 Type A heavyweight gauntlet gloves built for two-part epoxy grouts, adhesives, and waterproofing coatings.",
+    description:
+      "Flock-lined nitrile gauntlet protecting hands and forearms from alkalis, cementitious slurries, solvents, and reactive epoxy resins during prolonged mixing and application.",
+    image: "/images/ppe-gloves.jpg",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "pair",
+    keySpecs: [
+      { label: "Standard", value: "EN ISO 374-1 Type A" },
+      { label: "Cuff", value: "Extended Gauntlet" },
+      { label: "Material", value: "Heavy-Duty Nitrile" },
+    ],
+    fullSpecs: [
+      { label: "Model Code", value: "GLV-CR374" },
+      { label: "Chemical Rating", value: "EN ISO 374-1 Type A (Alkali & Solvent)" },
+      { label: "Surface", value: "Textured Diamond-Pattern Grip" },
+      { label: "Applications", value: "Epoxy grouting, urethane sealants & primers" },
+    ],
+    variants: [
+      { code: "GLV-CR374-L", label: "Size 9 / L (14-inch Cuff)" },
+      { code: "GLV-CR374-XL", label: "Size 10 / XL (14-inch Cuff)" },
+    ],
+    applications: ["Epoxy Grouting", "Waterproofing", "Adhesive Mixing"],
+    searchAliases: ["Chemical Gloves", "Nitrile Gloves", "Epoxy Gloves", "PPE", "EN 374"],
+  },
+  {
+    id: "ppe-clear-eyewear",
+    modelCode: "EYE-166C",
+    name: "Anti-Fog Clear Protective Eyewear",
+    brandId: "friction-safety",
+    brandName: "Montolite PPE",
+    category: "PPE",
+    discipline: "Protective Eyewear",
+    summary:
+      "EN 166 1FT impact-rated wraparound polycarbonate safety glasses with anti-scratch and anti-fog optical lens.",
+    description:
+      "Featherweight distortion-free clear safety spectacles for high-speed dry tile cutting, angle grinding, and general UAE construction site compliance.",
+    image: "/images/ppe-eyewear.jpg",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "pcs",
+    keySpecs: [
+      { label: "Standard", value: "EN 166 1FT / Z87.1" },
+      { label: "Lens", value: "Clear Anti-Fog PC" },
+      { label: "UV Filter", value: "99.9% UV400" },
+    ],
+    fullSpecs: [
+      { label: "Model Code", value: "EYE-166C" },
+      { label: "Optical Class", value: "Class 1 Continuous Site Wear" },
+      { label: "Treatments", value: "Dual-side Anti-Fog + Hard Coat Anti-Scratch" },
+      { label: "Fit", value: "Co-moulded non-slip nose bridge & temple tips" },
+    ],
+    variants: [
+      { code: "EYE-166C-CLR", label: "Clear Anti-Fog Lens (Standard)" },
+      { code: "EYE-166C-SMK", label: "Outdoor Tinted Sun Lens" },
+    ],
+    applications: ["Dry Angle Grinding", "Tile Scoring & Snapping", "General Site PPE"],
+    searchAliases: ["Safety Glasses", "Eyewear", "PPE", "EN 166", "Clear Glasses", "Goggles"],
+  },
+  {
+    id: "ppe-uv-goggles",
+    modelCode: "EYE-GOG34",
+    name: "Indirect-Vent Dust & Splash Goggles",
+    brandId: "friction-safety",
+    brandName: "Montolite PPE",
+    category: "PPE",
+    discipline: "Protective Eyewear",
+    summary:
+      "EN 166 34BT sealed PPE goggles shielding against fine silica dust, concrete splatter, and liquid chemical splashes.",
+    description:
+      "Soft PVC perimeter seal conforms comfortably over prescription spectacles with indirect airflow vents to reduce fogging during floor grinding, drilling, and overhead chemical spraying.",
+    image: "/images/ppe-eyewear.jpg",
+    stockStatus: "In Stock · Al Quoz WH-4",
+    unitLabel: "pcs",
+    keySpecs: [
+      { label: "Standard", value: "EN 166 34BT" },
+      { label: "Seal", value: "Dust & Splash Shield" },
+      { label: "Compat.", value: "Fits Over Glasses" },
+    ],
+    fullSpecs: [
+      { label: "Model Code", value: "EYE-GOG34" },
+      { label: "Protection Scope", value: "Fine dust particles, coarse dust & liquid droplets" },
+      { label: "Strap", value: "Wide adjustable elastic neoprene head strap" },
+      { label: "Lens Material", value: "Impact-resistant coated polycarbonate" },
+    ],
+    variants: [
+      { code: "EYE-GOG34", label: "Indirect-Vent Clear Seal Goggle" },
+    ],
+    applications: ["Floor Grinding Dust", "Mortar Mixing", "Wet Chemical Application"],
+    searchAliases: ["Safety Goggles", "Dust Goggles", "Chemical Goggles", "Eyewear", "PPE", "EN 166"],
   },
 ];
