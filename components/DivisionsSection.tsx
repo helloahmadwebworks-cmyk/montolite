@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import type { ProductCategory } from "@/data/products";
 
 interface DivisionsSectionProps {
@@ -12,7 +12,6 @@ interface DivisionsSectionProps {
 const MAJOR_DIVISIONS: Array<{
   title: string;
   subtitle: string;
-  brandsLine: string;
   image: string;
   imageAlt: string;
   category: Exclude<ProductCategory, "All">;
@@ -20,25 +19,25 @@ const MAJOR_DIVISIONS: Array<{
   {
     title: "Tools",
     subtitle: "Tile cutters, power tools & accessories",
-    brandsLine: "Brevetti Montolit · BIHUI",
-    image: "/images/divisions/tools.webp",
-    imageAlt: "Manual rail tile cutter representing Montolite Tools",
+    image: "/images/divisions/tools-install.jpg",
+    imageAlt:
+      "Installer hands in dark knit gloves aligning large-format porcelain tiles",
     category: "Tools",
   },
   {
-    title: "Chemicals",
+    title: "Construction Chemicals",
     subtitle: "Adhesives, grouts & waterproofing",
-    brandsLine: "Mapei · Saveto · Laticrete · Weber · Kerakoll",
-    image: "/images/divisions/chemicals.webp",
-    imageAlt: "Notched trowel over porcelain tile adhesive mortar",
+    image: "/images/divisions/chemicals-mortar.jpg",
+    imageAlt:
+      "Large-format porcelain tile positioned over freshly combed ribbed tile adhesive mortar",
     category: "Construction Chemicals",
   },
   {
     title: "PPE",
     subtitle: "Safety footwear, gloves & eyewear",
-    brandsLine: "Friction Safety",
-    image: "/images/divisions/ppe.webp",
-    imageAlt: "Safety boot with orange sole accents",
+    image: "/images/divisions/ppe-engineer.jpg",
+    imageAlt:
+      "Site engineer wearing a white safety helmet, clear protective glasses, and orange high-visibility vest",
     category: "PPE",
   },
 ];
@@ -52,59 +51,84 @@ export function DivisionsSection({ onSelectDivision }: DivisionsSectionProps) {
     }
   };
 
+  const handleSearchJump = () => {
+    const el = document.getElementById("catalog");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.setTimeout(() => {
+      document.getElementById("catalog-search-input")?.focus();
+    }, 450);
+  };
+
   return (
     <section
       id="divisions"
       aria-label="Product Divisions"
-      className="w-full overflow-x-hidden border-b border-[#E5E5E0] bg-[#F7F7F5]"
+      className="w-full overflow-x-hidden border-b border-[#E5E5E0] bg-white"
     >
       <div className="w-full px-6 py-14 md:px-12 lg:px-16 lg:py-20">
-        <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <h2 className="text-2xl font-bold text-[#0C0C0D] sm:text-3xl">
-            Product Divisions
-          </h2>
-          <p className="text-sm text-[#5C5C60]">
-            Ready stock in Al Quoz Industrial Area 4, Dubai.
-          </p>
+        {/* Top Row: Headline + Subheadline Left, Search Field Right */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="min-w-0">
+            <h2 className="text-3xl font-bold leading-[1.06] tracking-[-0.03em] text-[#0C0C0D] sm:text-4xl lg:text-[48px]">
+              Premium brands for every build
+              <span className="text-[#F28C28]">.</span>
+            </h2>
+            <p className="mt-2.5 text-sm text-[#363639] sm:text-base lg:text-[17px]">
+              Tools, construction chemicals and PPE for contractors and installers across the UAE.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleSearchJump}
+            className="inline-flex w-full shrink-0 items-center gap-3 rounded-[6px] border border-[#919191]/70 bg-white px-4 py-3 text-left text-sm text-[#595959] transition-colors hover:border-[#0C0C0D] hover:text-[#0C0C0D] cursor-pointer sm:w-[320px] lg:w-[360px]"
+          >
+            <Search
+              className="h-4 w-4 shrink-0 text-[#595959]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+            <span>Search by product or code</span>
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {/* Borderless 3-Column Visual Grid Matching Reference */}
+        <div className="mt-8 grid grid-cols-1 gap-6 md:mt-10 md:grid-cols-3">
           {MAJOR_DIVISIONS.map((div) => (
             <button
               key={div.category}
               type="button"
               onClick={() => handleSelect(div.category)}
-              className="group flex h-full min-w-0 flex-col overflow-hidden rounded-[6px] border border-[#E5E5E0] bg-white text-left transition-colors duration-200 hover:border-[#0C0C0D] cursor-pointer"
+              aria-label={`Explore ${div.title}: ${div.subtitle}`}
+              className="group flex h-full min-w-0 flex-col bg-transparent text-left cursor-pointer"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EFEEEA]">
+              {/* Clean Borderless Rectangular Photo */}
+              <div className="relative aspect-[526/416] w-full overflow-hidden bg-[#F3F2EF]">
                 <Image
                   src={div.image}
                   alt={div.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
 
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-lg font-semibold text-[#0C0C0D]">
-                      {div.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-[#5C5C60]">
-                      {div.subtitle}
-                    </p>
-                  </div>
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F7F7F5] text-[#0C0C0D] transition-colors group-hover:bg-[#F28C28]">
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-
-                <p className="mt-auto pt-4 text-xs text-[#5C5C60]">
-                  {div.brandsLine}
-                </p>
+              {/* Clean Title + Solid Orange Circular Plus Button */}
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <h3 className="text-xl font-bold leading-[1.15] tracking-[-0.025em] text-[#0C0C0D] sm:text-2xl lg:text-[28px]">
+                  {div.title}
+                </h3>
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F28C28] text-[#0C0C0D] transition-colors duration-200 group-hover:bg-[#FFA33C] sm:h-10 sm:w-10">
+                  <Plus className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
+                </span>
               </div>
+
+              {/* Clean 1-Line Subtitle */}
+              <p className="mt-1 text-sm text-[#393939] sm:text-[15px]">
+                {div.subtitle}
+              </p>
             </button>
           ))}
         </div>

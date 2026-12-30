@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 interface MontoliteLogoProps {
   inverted?: boolean;
@@ -6,15 +7,15 @@ interface MontoliteLogoProps {
 }
 
 /**
- * Official circular ML emblem paired with the sliced/stenciled
- * geometric MONTOLITE wordmark from the client's brand artwork.
+ * Official Montolite PNG emblem (/images/montolite-logo.png, trimmed from
+ * MontoLite Logo.png to 512x511) paired with the sliced/stenciled
+ * geometric MONTOLITE wordmark.
  */
 export function MontoliteLogo({
   inverted = false,
   compact = false,
 }: MontoliteLogoProps) {
   const ink = inverted ? "#FFFFFF" : "#111111";
-  const orange = "#F28C28";
   const subtitleClass = inverted ? "text-white/80" : "text-[#5C5C60]";
 
   return (
@@ -22,51 +23,21 @@ export function MontoliteLogo({
       className="inline-flex items-center gap-2.5 select-none sm:gap-3"
       translate="no"
     >
-      {/* Circular ML Emblem */}
-      <svg
-        viewBox="0 0 100 100"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
+      {/* Official Montolite Emblem */}
+      <Image
+        src="/images/montolite-logo.png"
+        alt="Montolite ML Logo"
+        width={512}
+        height={511}
+        priority
         className={
-          compact ? "h-8 w-8 shrink-0" : "h-9 w-9 shrink-0 sm:h-11 sm:w-11"
+          compact
+            ? "h-8 w-8 shrink-0 object-contain"
+            : "h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
         }
-        aria-hidden="true"
-      >
-        <path
-          d="M22 18 A42 42 0 0 1 78 18"
-          stroke={ink}
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M84 26 A42 42 0 0 1 84 74"
-          stroke={ink}
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M78 82 A42 42 0 0 1 22 82"
-          stroke={ink}
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M16 74 A42 42 0 0 1 16 26"
-          stroke={ink}
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M24 62 V28 L37 50 L50 28 V62 H43 V42 L37 53 L31 42 V62 Z"
-          fill={ink}
-        />
-        <path d="M57 28 H64 V55 H78 V62 H57 Z" fill={ink} />
-        <rect x="24" y="68" width="6" height="6" rx="1" fill={orange} />
-        <rect x="33" y="68" width="34" height="6" rx="1" fill={ink} />
-        <rect x="70" y="68" width="6" height="6" rx="1" fill={orange} />
-      </svg>
+      />
 
-      {/* Exact Sliced/Stenciled MONTOLITE Wordmark + Subtitle */}
+      {/* Sliced/Stenciled MONTOLITE Wordmark + Subtitle */}
       <div className="flex flex-col items-end leading-none">
         <svg
           viewBox="0 0 680 64"
